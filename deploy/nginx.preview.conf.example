@@ -1,0 +1,19 @@
+# 第 1 阶段前端原型 Nginx 预览配置示例（请按实际域名和路径调整）
+server {
+    listen 80;
+    server_name works.example.dev;
+
+    root /srv/personal-showcase/frontend/dist;
+    index index.html;
+
+    # 支持 Vue Router History 模式（/works/:slug 直接打开或刷新不 404）
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # 构建带 hash 的静态资源长期缓存
+    location /assets/ {
+        expires 30d;
+        add_header Cache-Control "public, immutable";
+    }
+}

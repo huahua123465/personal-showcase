@@ -1,0 +1,33 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+*.local
+
+# Python / Django (Stage 2)
+__pycache__/
+*.py[cod]
+*.sqlite3
+.venv/
+venv/
+backend/media/
+backend/private_media/
+
+# Logs & Env
+*.log
+.env
+.env.*
+!.env.example
+
+# Local media / video files (videos are hosted externally)
+*.mp4
+*.mov

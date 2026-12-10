@@ -6,6 +6,9 @@ import localPortfolio from './server/localPortfolio.mjs';
 
 export default defineConfig({
   plugins: [vue(), localPortfolio()],
+  preview: {
+    allowedHosts: ['fafa.uno'],
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

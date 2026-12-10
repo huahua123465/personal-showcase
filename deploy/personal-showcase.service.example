@@ -1,0 +1,25 @@
+[Unit]
+Description=Personal showcase
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/srv/personal-showcase/frontend
+ExecStart=/usr/bin/node server/start.mjs
+Environment=NODE_ENV=production
+Environment=PORTFOLIO_ORIGIN=https://works.example.dev
+Environment=PORTFOLIO_PORT=5180
+Environment=PORTFOLIO_DATA_DIR=/var/lib/personal-showcase
+DynamicUser=yes
+StateDirectory=personal-showcase
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,44 +1,39 @@
 # 个人作品展示站
 
-Vue 3、TypeScript 和 Vite 构建的个人作品集。目前收录四套界面设计和三个三维建模案例。首页精选依次为《染青》《檐听》《云岫馆藏》，《茶候》收录在作品列表。
+首页精选依次为《染青》《檐听》《云岫馆藏》。《茶候》收录在作品列表，三维建模有独立分类。
 
-## 在另一台电脑运行
+## 在本机运行
 
-准备 Git、Node.js 22 和 npm，并使用有仓库读取权限的 GitHub 账号。首次下载后，从前端目录启动本机预览。
-
-```sh
-git clone https://github.com/huahua123465/personal-showcase.git
-cd personal-showcase/frontend
-npm ci
-npm run dev -- --host 127.0.0.1 --port 5180
-```
-
-打开 [首页](http://127.0.0.1:5180/) 或 [三维建模分类](http://127.0.0.1:5180/?category=3d-modeling)。终端会显示实际监听地址。
-
-## 同步已有副本
-
-在已克隆仓库的根目录执行以下命令。
+使用 Node.js 22.13 或更高版本。从仓库根目录运行以下命令。
 
 ```sh
-git switch main
-git pull --ff-only origin main
 cd frontend
 npm ci
-npm run dev -- --host 127.0.0.1 --port 5180
+npm run build
+npm start
 ```
 
-## 同步到静态站点服务器
+打开[首页](http://127.0.0.1:5180/)或[作品后台](http://127.0.0.1:5180/admin)。本机首次打开后台时，由站主设置管理员密码。以后使用该密码登录。开发前端时，也可单独使用 `npm run dev -- --host 127.0.0.1 --port 5180 --strictPort`，使用相同的后台和数据目录。
 
-在服务器上的仓库根目录运行已有的同步构建脚本。它会拉取更新、安装依赖并生成静态站点。
+后台支持批量上传图片、选择封面、调整顺序、编辑文字和保存草稿。勾选「在作品站展示」并保存后，访客刷新即可看到。会话有效期为八小时，服务重启后需重新登录。
 
-```sh
-bash deploy/sync_and_build.sh
-```
+## 内容存储与备份
 
-将 Nginx 的站点根目录指向该副本的 `frontend/dist`。首次配置时按实际域名和路径调整 [Nginx 配置示例](deploy/nginx.preview.conf.example)，保留回退到 `index.html` 的规则，使作品详情链接可以直接打开或刷新。已有站点使用该静态目录时，脚本构建完成后即可刷新查看。
+macOS 默认目录为 `~/Library/Application Support/personal-showcase/`，Linux 使用 `$XDG_DATA_HOME/personal-showcase/` 或 `~/.local/share/personal-showcase/`。可通过 `PORTFOLIO_DATA_DIR` 指定独立的绝对路径。SQLite 保存管理员密码的加盐摘要、作品文字、封面、顺序和发布状态。`images/` 存放初始图集，`uploads/` 存放后台上传的图。
 
-## 作品内容
+新目录首次启动时从仓库的 `portfolio-data/catalog.json` 及其对应图片导入七件作品。如果指定目录内已有旧版 `catalog.json` 和 `uploads/`，服务会优先迁移其中的编辑。以后启动和重新构建都直接读取现有数据库。
 
-本地开发服务启动后，打开[作品管理](http://127.0.0.1:5180/admin)。选择作品，可批量上传 JPG、PNG 或 WebP、选封面、拖动图片排序，并修改名称和简介。点击「保存作品」后刷新详情页即可核对。新建作品默认为草稿，勾选「在本地作品站展示」并保存后会出现在列表中。
+备份时先停止作品服务，再复制整个数据目录，包括数据库及其辅助文件、图片和上传目录。恢复时在停服期间还原整个目录，并让服务账户拥有读写权限。将本地效果完整迁移到 VPS 也采用这一方式，已有管理员密码会一起迁移。保存后的作品内容无需提交到 GitHub。
 
-作品文字、封面选择和图片顺序保存在 `portfolio-data/catalog.json`。初始图集位于 `frontend/public/images/works/`，手动上传的图片保存在 `portfolio-data/uploads/`。备份时请一起保存。保存到本机不会触发远程同步。静态构建会输出展示中的作品清单及其引用的上传图，本地管理入口只在开发服务中启用。
+## 将来首次部署到 VPS
+
+以下示例适用于已有域名和 HTTPS 证书的 Linux VPS，仓库路径为 `/srv/personal-showcase`。
+
+1. 在仓库的 `frontend` 目录运行 `npm ci --include=dev` 和 `npm run build`。
+2. 按实际域名和 Node 路径调整 [systemd 服务示例](deploy/personal-showcase.service.example)，安装为 `/etc/systemd/system/personal-showcase.service`。服务仅监听回环地址，systemd 提供持久目录 `/var/lib/personal-showcase`。运行 `sudo systemctl daemon-reload` 和 `sudo systemctl enable --now personal-showcase`。
+3. 按域名和证书路径调整 [Nginx 示例](deploy/nginx.preview.conf.example)，启用该站点，运行 `sudo nginx -t` 并重新加载 Nginx。域名须与服务的 `PORTFOLIO_ORIGIN` 一致。页面、图片和接口均通过同一域名访问。
+4. 空白 VPS 首次初始化时，在服务器终端运行 `sudo cat /var/lib/personal-showcase/setup-key`。在 HTTPS 网站的 `/admin` 输入初始化密钥并设置管理员密码。成功后服务会删除该密钥。如果恢复了已经创建管理员的备份，直接使用原密码登录。
+
+## 更新代码
+
+安装上述服务后，从服务器仓库根目录运行 `bash deploy/sync_and_build.sh`。脚本拉取代码、构建前端并重启服务。运行时内容始终位于独立的数据目录。日常维护作品只需登录网站后台。

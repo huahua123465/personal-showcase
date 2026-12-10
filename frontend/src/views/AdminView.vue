@@ -4,6 +4,11 @@ import { onBeforeRouteLeave } from 'vue-router';
 import { refreshPortfolio } from '@/data/portfolio';
 import type { WorkItem, WorkScreenshot } from '@/types/portfolio';
 
+const authState = ref<'loading' | 'setup' | 'login' | 'ready'>('loading');
+const password = ref('');
+const confirmPassword = ref('');
+const setupKey = ref('');
+const needsKey = ref(false);
 const works = ref<WorkItem[]>([]);
 const current = ref<WorkItem>();
 const selectedCover = ref('');
@@ -20,11 +25,14 @@ const dirty = computed(() => !!current.value && original.value !== snapshot.valu
 function report(text: string, error = false) { message.value = text; failed.value = error; }
 
 async function api(path: string, body?: BodyInit) {
-  const response = await fetch('/api/local-admin/' + path, body === undefined ? {} : {
+  const response = await fetch('/api/admin/' + path, body === undefined ? {} : {
     method: 'POST', headers: { 'X-Portfolio-Editor': '1' }, body,
   });
   const result = await response.json();
-  if (!response.ok) throw new Error(result.error || '操作失败');
+  if (!response.ok) {
+    if (response.status === 401 && authState.value === 'ready') authState.value = 'login';
+    throw new Error(result.error || '操作失败');
+  }
   return result;
 }
 function edit(work: WorkItem) {
@@ -48,11 +56,45 @@ function beforeUnload(event: BeforeUnloadEvent) {
   if (dirty.value || busy.value) { event.preventDefault(); event.returnValue = ''; }
 }
 onBeforeRouteLeave(canLeave);
+async function loadWorks() {
+  works.value = await api('works');
+  if (!current.value && works.value[0]) edit(works.value[0]);
+}
+async function checkSession() {
+  const state = await api('session');
+  authState.value = state.authenticated ? 'ready' : state.setup ? 'setup' : 'login';
+  needsKey.value = state.needsKey;
+  if (state.authenticated) await loadWorks();
+}
+async function signIn() {
+  const setup = authState.value === 'setup';
+  if (setup && password.value !== confirmPassword.value) return report('两次输入的密码不一致', true);
+  busy.value = true;
+  report('');
+  try {
+    await api(setup ? 'setup' : 'login', JSON.stringify({ password: password.value, key: setupKey.value }));
+    password.value = confirmPassword.value = setupKey.value = '';
+    authState.value = 'ready';
+    await loadWorks();
+  } catch (err) { report(String(err), true); }
+  finally { busy.value = false; }
+}
+async function signOut() {
+  if (!canLeave()) return;
+  busy.value = true;
+  try {
+    await api('logout', '{}');
+    current.value = undefined;
+    works.value = [];
+    authState.value = 'login';
+    report('');
+  } catch (err) { report(String(err), true); }
+  finally { busy.value = false; }
+}
 onMounted(async () => {
   document.title = '作品管理';
   window.addEventListener('beforeunload', beforeUnload);
-  try { works.value = await api('works'); if (works.value[0]) edit(works.value[0]); }
-  catch (e) { report(String(e), true); }
+  try { await checkSession(); } catch (err) { report(String(err), true); }
 });
 onUnmounted(() => window.removeEventListener('beforeunload', beforeUnload));
 function move(from: number, to: number) {
@@ -103,7 +145,7 @@ async function save() {
     if (index >= 0) works.value[index] = saved; else works.value.push(saved);
     edit(saved);
     await refreshPortfolio();
-    report('已保存到本机。');
+    report('作品已保存。');
   } catch (e) { report(String(e), true); }
   finally { busy.value = false; }
 }
@@ -113,9 +155,23 @@ async function save() {
   <main class="admin max-w-[1180px] mx-auto px-4 py-6 sm:p-8">
     <header class="flex items-center justify-between mb-5">
       <h1 class="text-2xl font-bold">作品管理</h1>
-      <a href="/" target="_blank" rel="noopener">查看本地首页 ↗</a>
+      <div class="flex items-center gap-3"><button type="button" v-if="authState === 'ready'" :disabled="busy" @click="signOut">退出登录</button><a href="/" target="_blank" rel="noopener">查看首页 ↗</a></div>
     </header>
-    <div class="grid gap-5 lg:grid-cols-[220px_minmax(0,1fr)] items-start">
+    <div v-if="authState !== 'ready'" class="bento-panel rounded-3xl p-6 sm:p-8 max-w-md mx-auto mt-12">
+      <p v-if="authState === 'loading'">正在读取管理员状态…</p>
+      <form v-else class="grid gap-4" @submit.prevent="signIn">
+        <h2 class="text-xl font-bold">{{ authState === 'setup' ? '设置管理员密码' : '管理员登录' }}</h2>
+        <p v-if="authState === 'setup'" class="text-sm text-slate-600">首次使用，请为站主账号设置至少 12 个字符的密码。</p>
+        <input type="text" value="admin" autocomplete="username" readonly class="sr-only" aria-label="管理员账号" />
+        <label v-if="authState === 'setup' && needsKey">服务器初始化密钥<input v-model="setupKey" type="password" required autocomplete="off" /></label>
+        <label>管理员密码<input v-model="password" type="password" required maxlength="200"
+          :minlength="authState === 'setup' ? 12 : 1" :autocomplete="authState === 'setup' ? 'new-password' : 'current-password'" /></label>
+        <label v-if="authState === 'setup'">确认密码<input v-model="confirmPassword" required type="password" autocomplete="new-password" /></label>
+        <button class="save" :disabled="busy" type="submit">{{ authState === 'setup' ? '设置密码并进入后台' : '登录' }}</button>
+      </form>
+      <p v-if="message" class="notice mt-3" :class="{error:failed}" role="status">{{ message }}</p>
+    </div>
+    <div v-else class="grid gap-5 lg:grid-cols-[220px_minmax(0,1fr)] items-start">
       <aside class="bento-panel rounded-3xl p-4 space-y-2">
         <div class="flex items-center justify-between mb-3"><h2 class="font-bold">我的作品</h2>
           <button :disabled="busy" @click="newWork">＋ 新建</button></div>
@@ -141,7 +197,7 @@ async function save() {
             </div>
             <label>卡片简介<input v-model="current.summary" maxlength="1500" /></label>
             <label>作品介绍<textarea v-model="current.whatItDoes" rows="2" maxlength="6000" /></label>
-            <label class="toggle"><input type="checkbox" v-model="current.published" /> 在本地作品站展示</label>
+            <label class="toggle"><input type="checkbox" v-model="current.published" /> 在作品站展示</label>
           </fieldset>
           <fieldset :disabled="busy" class="bento-panel rounded-3xl p-5 mt-4">
             <div class="flex flex-wrap justify-between gap-3 items-center">

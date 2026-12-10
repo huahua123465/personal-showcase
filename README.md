@@ -39,4 +39,6 @@ bash deploy/sync_and_build.sh
 
 ## 作品内容
 
-界面设计文案在 `frontend/src/data/designWorks.ts`，建模文案在 `frontend/src/data/modelWorks.ts`，对应展示图在 `frontend/public/images/works/`。仓库只使用可公开展示的图片，不需要安装 Figma 或 SketchUp。
+本地开发服务启动后，打开[作品管理](http://127.0.0.1:5180/admin)。选择作品，可批量上传 JPG、PNG 或 WebP、选封面、拖动图片排序，并修改名称和简介。点击「保存作品」后刷新详情页即可核对。新建作品默认为草稿，勾选「在本地作品站展示」并保存后会出现在列表中。
+
+作品文字、封面选择和图片顺序保存在 `portfolio-data/catalog.json`。初始图集位于 `frontend/public/images/works/`，手动上传的图片保存在 `portfolio-data/uploads/`。备份时请一起保存。保存到本机不会触发远程同步。静态构建会输出展示中的作品清单及其引用的上传图，本地管理入口只在开发服务中启用。

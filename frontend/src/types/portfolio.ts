@@ -1,4 +1,4 @@
-export type CategoryKey = 'all' | 'ui-design' | '3d-modeling';
+export type CategoryKey = 'all' | 'ui-design' | '3d-modeling' | 'java' | 'python' | 'miniprogram' | 'android' | 'harmonyos';
 
 export type WorkCategoryKey = Exclude<CategoryKey, 'all'>;
 
@@ -25,6 +25,7 @@ export interface SiteProfile {
 export interface WorkScreenshot {
   id: string;
   title: string;
+  group?: string;
   caption: string;
   aspectRatio: string;
   sceneKey: string;
@@ -72,6 +73,8 @@ export interface BeforeAfterComparison {
 }
 
 export interface WorkItem {
+  revision?: number;
+  published?: boolean;
   id: number;
   slug: string;
   title: string;

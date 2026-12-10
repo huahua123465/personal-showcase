@@ -112,7 +112,11 @@ onUnmounted(() => {
           ‹
         </button>
 
-        <div
+        <a v-if="currentShot.imageUrl" :href="currentShot.imageUrl" target="_blank" rel="noopener"
+          class="flex h-full min-w-0 flex-1 items-center justify-center" title="新窗口查看原图">
+          <img :src="currentShot.imageUrl" :alt="currentShot.title" class="max-h-full max-w-full object-contain" />
+        </a>
+        <div v-else
           class="w-full max-w-3xl max-h-full aspect-[16/10] rounded-[22px] overflow-hidden shadow-2xl border border-white/15"
           :style="{ background: matGradient }"
         >

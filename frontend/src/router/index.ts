@@ -7,6 +7,7 @@ import { markRestoreOnNextHome } from '@/composables/useListRestore';
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
+    ...(import.meta.env.DEV ? [{ path: '/admin', name: 'admin', component: () => import('@/views/AdminView.vue') }] : []),
     {
       path: '/',
       name: 'home',

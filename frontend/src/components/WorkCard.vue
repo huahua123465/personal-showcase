@@ -19,8 +19,7 @@ const emit = defineEmits<{
   >
     <div>
       <div
-        :class="work.categories.includes('ui-design') ? 'aspect-[3/4]' : 'aspect-[16/10]'"
-        class="relative w-full rounded-[16px] overflow-hidden"
+        class="relative aspect-[16/10] w-full rounded-[16px] overflow-hidden"
         :style="{ background: work.coverMatGradient }"
       >
         <div class="bento-stage w-full h-full">

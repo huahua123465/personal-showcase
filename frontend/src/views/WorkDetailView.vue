@@ -38,7 +38,13 @@ const secondaryEntries = computed<WorkEntry[]>(() => {
   return entries.filter((e) => e.id !== primaryEntry.value?.id);
 });
 
-const leadScreenshot = computed(() => work.value?.screenshots[0]);
+const coverIndex = computed(() => Math.max(0, work.value?.screenshots.findIndex(s => s.imageUrl === work.value?.coverImageUrl) ?? 0));
+const leadScreenshot = computed(() => work.value?.screenshots[coverIndex.value]);
+const group = ref('');
+const groups = computed(() => [...new Set(work.value?.screenshots.map(s => s.group).filter(Boolean))]);
+const gallery = computed(() => (work.value?.screenshots ?? []).map((shot, index) => ({ shot, index }))
+  .filter(({ shot }) => !group.value || group.value === shot.group));
+watch(currentSlug, () => { group.value = ''; });
 
 function updatePageTitle() {
   if (work.value) {
@@ -213,7 +219,7 @@ function formatDate(iso: string): string {
           type="button"
           class="group relative block w-full aspect-[16/10] rounded-[20px] overflow-hidden text-left focus:outline-none focus:ring-2"
           :style="{ background: work.coverMatGradient }"
-          @click="openLightbox(0, $event)"
+          @click="openLightbox(coverIndex, $event)"
         >
           <WorkScenePreview
             :scene-key="leadScreenshot.sceneKey"
@@ -268,7 +274,7 @@ function formatDate(iso: string): string {
             {{ isModel ? '模型图集' : isDesign ? '设计图集' : '实际效果怎样' }}
           </h2>
           <span class="text-xs" style="color: var(--site-ink-muted)">
-            共 {{ work.screenshots.length - (hasGalleryCover ? 1 : 0) }} 张展示图 · 点击任意一张可放大阅读
+            共 {{ work.screenshots.length }} 张展示图 · 点击任意一张可放大阅读
           </span>
         </div>
 
@@ -413,9 +419,14 @@ function formatDate(iso: string): string {
         </div>
 
         <!-- 按站主设置的顺序展示的截图画册 -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <div v-if="groups.length > 1" class="flex flex-wrap items-center gap-2">
+          <button v-for="item in ['', ...groups]" :key="item || 'all'" type="button"
+            class="rounded-full border px-3 py-1 text-sm" :class="(item || '') === group ? 'bg-slate-800 text-white' : 'bg-white'"
+            :aria-pressed="(item || '') === group" @click="group = item || ''">{{ item || '全部' }}</button>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
           <article
-            v-for="(shot, idx) in (hasGalleryCover ? work.screenshots.slice(1) : work.screenshots)"
+            v-for="{ shot, index: idx } in gallery"
             :key="shot.id"
             class="bento-card rounded-[24px] p-3 flex flex-col justify-between space-y-3"
           >
@@ -423,7 +434,7 @@ function formatDate(iso: string): string {
               type="button"
               class="group relative w-full rounded-[16px] overflow-hidden block text-left focus:outline-none focus:ring-2"
               :style="{ background: work.coverMatGradient, aspectRatio: shot.aspectRatio }"
-              @click="openLightbox(hasGalleryCover ? idx + 1 : idx, $event)"
+              @click="openLightbox(idx, $event)"
             >
               <div class="bento-stage w-full h-full">
                 <WorkScenePreview
@@ -440,7 +451,7 @@ function formatDate(iso: string): string {
                 class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-white/90 text-xs font-semibold shadow-sm"
                 style="color: var(--site-ink)"
               >
-                {{ idx + 1 }} / {{ work.screenshots.length - (hasGalleryCover ? 1 : 0) }}
+                {{ idx + 1 }} / {{ work.screenshots.length }}
               </span>
               <span
                 class="hover-reveal hidden sm:inline-block absolute bottom-2.5 right-2.5 px-3 py-1 rounded-full bg-slate-900/75 text-white text-xs font-medium"

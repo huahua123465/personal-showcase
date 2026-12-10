@@ -2,7 +2,6 @@
 import { computed, ref } from 'vue';
 import type { WorkItem } from '@/types/portfolio';
 import { CATEGORY_LABEL_MAP } from '@/data/portfolio';
-import WorkCard from './WorkCard.vue';
 import WorkScenePreview from './WorkScenePreview.vue';
 
 const props = defineProps<{
@@ -17,11 +16,12 @@ const leadShotIndex = ref(0);
 
 const leadWork = computed(() => props.featuredWorks[0]);
 const secondaryWorks = computed(() => props.featuredWorks.slice(1));
-const activeLeadShot = computed(() => {
-  const work = leadWork.value;
-  if (!work) return null;
-  return work.screenshots[leadShotIndex.value] ?? work.screenshots[0];
+const leadShots = computed(() => {
+  const shots = leadWork.value?.screenshots ?? [];
+  const cover = shots.find(s => s.imageUrl === leadWork.value?.coverImageUrl);
+  return (cover ? [cover, ...shots.filter(s => s !== cover)] : shots).slice(0, 3);
 });
+const activeLeadShot = computed(() => leadShots.value[leadShotIndex.value] ?? leadShots.value[0]);
 </script>
 
 <template>
@@ -35,13 +35,9 @@ const activeLeadShot = computed(() => {
       </span>
     </div>
 
-    <div v-if="featuredWorks.every(work => work.categories.includes('ui-design'))" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <WorkCard v-for="work in featuredWorks" :key="work.id" :work="work" @open-work="emit('openWork', $event)" />
-    </div>
-
     <!-- 只有 1 件精选时：全宽主视觉卡片 -->
     <article
-      v-else-if="secondaryWorks.length === 0"
+      v-if="secondaryWorks.length === 0"
       class="bento-card rounded-[26px] sm:rounded-[28px] p-3 sm:p-3.5 cursor-pointer grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch"
       @click="emit('openWork', leadWork.slug)"
     >
@@ -55,6 +51,7 @@ const activeLeadShot = computed(() => {
             :image-url="activeLeadShot?.imageUrl ?? leadWork.coverImageUrl"
             :alt="leadWork.title"
             :crop-position="leadWork.coverCropPosition"
+            :preserve-ratio="leadWork.categories.includes('ui-design')"
             size="card"
             :priority="true"
           />
@@ -66,12 +63,12 @@ const activeLeadShot = computed(() => {
           精选主推
         </span>
         <div
-          v-if="leadWork.screenshots.length > 1"
+          v-if="leadShots.length > 1"
           class="hidden sm:flex absolute bottom-3 left-3 z-10 items-center gap-1 px-2 py-1 rounded-full bg-white/85 backdrop-blur-md shadow-sm"
           @click.stop
         >
           <button
-            v-for="(shot, idx) in leadWork.screenshots"
+            v-for="(shot, idx) in leadShots"
             :key="shot.id"
             type="button"
             class="px-2 py-0.5 rounded-full text-xs font-medium transition-colors"
@@ -140,6 +137,7 @@ const activeLeadShot = computed(() => {
               :image-url="activeLeadShot?.imageUrl ?? leadWork.coverImageUrl"
               :alt="leadWork.title"
               :crop-position="leadWork.coverCropPosition"
+              :preserve-ratio="leadWork.categories.includes('ui-design')"
               size="card"
               :priority="true"
             />
@@ -151,12 +149,12 @@ const activeLeadShot = computed(() => {
             精选 #1
           </span>
           <div
-            v-if="leadWork.screenshots.length > 1"
+            v-if="leadShots.length > 1"
             class="hidden sm:flex absolute bottom-3 left-3 z-10 items-center gap-1 px-2 py-1 rounded-full bg-white/85 backdrop-blur-md shadow-sm"
             @click.stop
           >
             <button
-              v-for="(shot, idx) in leadWork.screenshots"
+              v-for="(shot, idx) in leadShots"
               :key="shot.id"
               type="button"
               class="px-2 py-0.5 rounded-full text-xs font-medium transition-colors"
@@ -224,6 +222,7 @@ const activeLeadShot = computed(() => {
                 :image-url="work.coverImageUrl"
                 :alt="work.title"
                 :crop-position="work.coverCropPosition"
+                :preserve-ratio="work.categories.includes('ui-design')"
                 size="thumb"
               />
             </div>

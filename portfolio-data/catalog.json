@@ -1,0 +1,1374 @@
+[
+  {
+    "id": 204,
+    "slug": "ranqing",
+    "title": "染青｜蓝染手作",
+    "featuredOrder": 1,
+    "summary": "挑一块蓝印花布，跟着图解完成扎染，再选一个工坊体验时段。",
+    "whatItDoes": "《染青》从一块蓝印花布开始。在纹样簿里，可以放大看织纹，也可以对照同一纹样染成不同颜色后的效果。选好布样，再跟着图解完成扎结、入染和展开。最后从工坊预约页选择场次，拿到一张预约凭笺。",
+    "implementationNotes": "我确定了蓝白染坊的视觉方向，逐轮细化纹样观察、三步跟练和预约流程。定稿为 Figma 交互原型，共 30 张画板，包含操作状态。预约使用示例场次。",
+    "categories": [
+      "ui-design"
+    ],
+    "archetype": "mobile-portrait",
+    "techStack": [
+      "Figma"
+    ],
+    "coverMatGradient": "#f2efe9",
+    "coverCropPosition": "center",
+    "coverSceneKey": "cover",
+    "coverImageUrl": "/images/works/ranqing/cover.jpg",
+    "screenshots": [
+      {
+        "id": "ranqing-cover",
+        "title": "染青",
+        "caption": "纹样、染坊与工坊预约。",
+        "imageUrl": "/images/works/ranqing/cover.jpg",
+        "sceneKey": "cover",
+        "aspectRatio": "1440 / 1920",
+        "group": "发布图"
+      },
+      {
+        "id": "ranqing-poster-02",
+        "title": "从首页开工",
+        "caption": "",
+        "sceneKey": "poster-02",
+        "imageUrl": "/images/works/ranqing/poster-02.webp",
+        "group": "发布图",
+        "aspectRatio": "1440 / 1920"
+      },
+      {
+        "id": "ranqing-01",
+        "title": "看布的三种方式",
+        "caption": "观察纹样全貌，放大织纹，再对照配色。",
+        "imageUrl": "/images/works/ranqing/01.jpg",
+        "sceneKey": "01",
+        "aspectRatio": "1440 / 1920",
+        "group": "发布图"
+      },
+      {
+        "id": "ranqing-poster-04",
+        "title": "翻一册布样",
+        "caption": "",
+        "sceneKey": "poster-04",
+        "imageUrl": "/images/works/ranqing/poster-04.webp",
+        "group": "发布图",
+        "aspectRatio": "1440 / 1920"
+      },
+      {
+        "id": "ranqing-02",
+        "title": "跟着三步染",
+        "caption": "扎结、入染、展开，跟着图解看一块布怎样染成。",
+        "imageUrl": "/images/works/ranqing/02.jpg",
+        "sceneKey": "02",
+        "aspectRatio": "1440 / 1920",
+        "group": "发布图"
+      },
+      {
+        "id": "ranqing-poster-06",
+        "title": "两种颜色并排看",
+        "caption": "",
+        "sceneKey": "poster-06",
+        "imageUrl": "/images/works/ranqing/poster-06.webp",
+        "group": "发布图",
+        "aspectRatio": "1440 / 1920"
+      },
+      {
+        "id": "ranqing-poster-07",
+        "title": "从染材到染缸",
+        "caption": "",
+        "sceneKey": "poster-07",
+        "imageUrl": "/images/works/ranqing/poster-07.webp",
+        "group": "发布图",
+        "aspectRatio": "1440 / 1920"
+      },
+      {
+        "id": "ranqing-03",
+        "title": "挑一个时段",
+        "caption": "切换上午与下午的工坊体验场次。",
+        "imageUrl": "/images/works/ranqing/03.jpg",
+        "sceneKey": "03",
+        "aspectRatio": "1440 / 1920",
+        "group": "发布图"
+      },
+      {
+        "id": "ranqing-poster-09",
+        "title": "上午的一席",
+        "caption": "",
+        "sceneKey": "poster-09",
+        "imageUrl": "/images/works/ranqing/poster-09.webp",
+        "group": "发布图",
+        "aspectRatio": "1440 / 1920"
+      },
+      {
+        "id": "ranqing-poster-10",
+        "title": "带着凭笺入场",
+        "caption": "",
+        "sceneKey": "poster-10",
+        "imageUrl": "/images/works/ranqing/poster-10.webp",
+        "group": "发布图",
+        "aspectRatio": "1440 / 1920"
+      },
+      {
+        "id": "ranqing-overview-01",
+        "title": "界面总览",
+        "caption": "",
+        "sceneKey": "overview-01",
+        "imageUrl": "/images/works/ranqing/overview-01.webp",
+        "group": "界面总览",
+        "aspectRatio": "2150 / 8460"
+      },
+      {
+        "id": "ranqing-screen-01",
+        "title": "启动封面",
+        "caption": "",
+        "sceneKey": "screen-01",
+        "imageUrl": "/images/works/ranqing/screen-01.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-02",
+        "title": "首页",
+        "caption": "",
+        "sceneKey": "screen-02",
+        "imageUrl": "/images/works/ranqing/screen-02.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-03",
+        "title": "纹样簿",
+        "caption": "",
+        "sceneKey": "screen-03",
+        "imageUrl": "/images/works/ranqing/screen-03.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-04",
+        "title": "鱼游纹",
+        "caption": "",
+        "sceneKey": "screen-04",
+        "imageUrl": "/images/works/ranqing/screen-04.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-05",
+        "title": "折枝花",
+        "caption": "",
+        "sceneKey": "screen-05",
+        "imageUrl": "/images/works/ranqing/screen-05.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-06",
+        "title": "水波纹",
+        "caption": "",
+        "sceneKey": "screen-06",
+        "imageUrl": "/images/works/ranqing/screen-06.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-07",
+        "title": "探访染坊",
+        "caption": "",
+        "sceneKey": "screen-07",
+        "imageUrl": "/images/works/ranqing/screen-07.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-08",
+        "title": "染材小志",
+        "caption": "",
+        "sceneKey": "screen-08",
+        "imageUrl": "/images/works/ranqing/screen-08.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-09",
+        "title": "扎结",
+        "caption": "",
+        "sceneKey": "screen-09",
+        "imageUrl": "/images/works/ranqing/screen-09.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-10",
+        "title": "入染",
+        "caption": "",
+        "sceneKey": "screen-10",
+        "imageUrl": "/images/works/ranqing/screen-10.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-11",
+        "title": "展开",
+        "caption": "",
+        "sceneKey": "screen-11",
+        "imageUrl": "/images/works/ranqing/screen-11.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-12",
+        "title": "扎一方蓝巾",
+        "caption": "",
+        "sceneKey": "screen-12",
+        "imageUrl": "/images/works/ranqing/screen-12.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-13",
+        "title": "预约场次",
+        "caption": "",
+        "sceneKey": "screen-13",
+        "imageUrl": "/images/works/ranqing/screen-13.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-14",
+        "title": "确认预约",
+        "caption": "",
+        "sceneKey": "screen-14",
+        "imageUrl": "/images/works/ranqing/screen-14.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-15",
+        "title": "预约凭笺",
+        "caption": "",
+        "sceneKey": "screen-15",
+        "imageUrl": "/images/works/ranqing/screen-15.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-16",
+        "title": "我的手作",
+        "caption": "",
+        "sceneKey": "screen-16",
+        "imageUrl": "/images/works/ranqing/screen-16.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-17",
+        "title": "鱼游纹·局部",
+        "caption": "",
+        "sceneKey": "screen-17",
+        "imageUrl": "/images/works/ranqing/screen-17.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-18",
+        "title": "折枝花·局部",
+        "caption": "",
+        "sceneKey": "screen-18",
+        "imageUrl": "/images/works/ranqing/screen-18.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-19",
+        "title": "水波纹·局部",
+        "caption": "",
+        "sceneKey": "screen-19",
+        "imageUrl": "/images/works/ranqing/screen-19.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-20",
+        "title": "鱼游纹·试色",
+        "caption": "",
+        "sceneKey": "screen-20",
+        "imageUrl": "/images/works/ranqing/screen-20.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-21",
+        "title": "折枝花·试色",
+        "caption": "",
+        "sceneKey": "screen-21",
+        "imageUrl": "/images/works/ranqing/screen-21.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-22",
+        "title": "水波纹·试色",
+        "caption": "",
+        "sceneKey": "screen-22",
+        "imageUrl": "/images/works/ranqing/screen-22.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-23",
+        "title": "纹样簿·花草纹",
+        "caption": "",
+        "sceneKey": "screen-23",
+        "imageUrl": "/images/works/ranqing/screen-23.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-24",
+        "title": "纹样簿·几何纹",
+        "caption": "",
+        "sceneKey": "screen-24",
+        "imageUrl": "/images/works/ranqing/screen-24.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-25",
+        "title": "场次·上午",
+        "caption": "",
+        "sceneKey": "screen-25",
+        "imageUrl": "/images/works/ranqing/screen-25.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-26",
+        "title": "场次·下午",
+        "caption": "",
+        "sceneKey": "screen-26",
+        "imageUrl": "/images/works/ranqing/screen-26.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-27",
+        "title": "确认预约·上午",
+        "caption": "",
+        "sceneKey": "screen-27",
+        "imageUrl": "/images/works/ranqing/screen-27.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-28",
+        "title": "预约凭笺·上午",
+        "caption": "",
+        "sceneKey": "screen-28",
+        "imageUrl": "/images/works/ranqing/screen-28.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-29",
+        "title": "我的手作·上午预约",
+        "caption": "",
+        "sceneKey": "screen-29",
+        "imageUrl": "/images/works/ranqing/screen-29.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      },
+      {
+        "id": "ranqing-screen-30",
+        "title": "我的手作·下午预约",
+        "caption": "",
+        "sceneKey": "screen-30",
+        "imageUrl": "/images/works/ranqing/screen-30.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1520"
+      }
+    ],
+    "entries": [],
+    "published": true,
+    "revision": 1
+  },
+  {
+    "id": 203,
+    "slug": "yanting",
+    "title": "檐听｜江南声音漫游",
+    "featuredOrder": 2,
+    "summary": "沿着江南水巷走过屋檐、石桥与茶窗，把喜欢的声音收进自己的册子。",
+    "whatItDoes": "《檐听》用一张水巷地图串起三个声音站点。屋檐下是雨打青瓦，石桥边是桥下摇橹，茶窗旁是茶窗煮水。点进任意一站，可以翻看采听手记，再把这一站收藏到声音册里。",
+    "implementationNotes": "我围绕三站不同的场景调整了聆听页，让各站有自己的构图，同时保留一致的播放和收藏位置。作品包含 16 张主要界面与交互状态稿。Figma 原型可演示换站、播放和暂停状态、收藏回看，音频尚未接入。",
+    "categories": [
+      "ui-design"
+    ],
+    "archetype": "mobile-portrait",
+    "techStack": [
+      "Figma"
+    ],
+    "coverMatGradient": "#f2efe9",
+    "coverCropPosition": "center",
+    "coverSceneKey": "cover",
+    "coverImageUrl": "/images/works/yanting/cover.jpg",
+    "screenshots": [
+      {
+        "id": "yanting-cover",
+        "title": "檐听",
+        "caption": "沿着水巷探访三个声音站点。",
+        "imageUrl": "/images/works/yanting/cover.jpg",
+        "sceneKey": "cover",
+        "aspectRatio": "1440 / 1920",
+        "group": "发布图"
+      },
+      {
+        "id": "yanting-poster-02",
+        "title": "沿河三站",
+        "caption": "",
+        "sceneKey": "poster-02",
+        "imageUrl": "/images/works/yanting/poster-02.webp",
+        "group": "发布图",
+        "aspectRatio": "1440 / 1920"
+      },
+      {
+        "id": "yanting-poster-03",
+        "title": "雨打青瓦",
+        "caption": "",
+        "sceneKey": "poster-03",
+        "imageUrl": "/images/works/yanting/poster-03.webp",
+        "group": "发布图",
+        "aspectRatio": "1440 / 1920"
+      },
+      {
+        "id": "yanting-02",
+        "title": "桥下摇橹",
+        "caption": "从桥上的视角看船桨划过水面。",
+        "imageUrl": "/images/works/yanting/02.jpg",
+        "sceneKey": "02",
+        "aspectRatio": "1440 / 1920",
+        "group": "发布图"
+      },
+      {
+        "id": "yanting-poster-05",
+        "title": "茶窗煮水",
+        "caption": "",
+        "sceneKey": "poster-05",
+        "imageUrl": "/images/works/yanting/poster-05.webp",
+        "group": "发布图",
+        "aspectRatio": "1440 / 1920"
+      },
+      {
+        "id": "yanting-01",
+        "title": "一张活地图",
+        "caption": "在地图上选站，再进入对应的聆听页。",
+        "imageUrl": "/images/works/yanting/01.jpg",
+        "sceneKey": "01",
+        "aspectRatio": "1440 / 1920",
+        "group": "发布图"
+      },
+      {
+        "id": "yanting-03",
+        "title": "沿途手记",
+        "caption": "翻开瓦当、木橹和茶器的采听笔记。",
+        "imageUrl": "/images/works/yanting/03.jpg",
+        "sceneKey": "03",
+        "aspectRatio": "1440 / 1920",
+        "group": "发布图"
+      },
+      {
+        "id": "yanting-poster-08",
+        "title": "停在茶窗",
+        "caption": "",
+        "sceneKey": "poster-08",
+        "imageUrl": "/images/works/yanting/poster-08.webp",
+        "group": "发布图",
+        "aspectRatio": "1440 / 1920"
+      },
+      {
+        "id": "yanting-poster-09",
+        "title": "收下雨声",
+        "caption": "",
+        "sceneKey": "poster-09",
+        "imageUrl": "/images/works/yanting/poster-09.webp",
+        "group": "发布图",
+        "aspectRatio": "1440 / 1920"
+      },
+      {
+        "id": "yanting-poster-10",
+        "title": "带走一条水巷",
+        "caption": "",
+        "sceneKey": "poster-10",
+        "imageUrl": "/images/works/yanting/poster-10.webp",
+        "group": "发布图",
+        "aspectRatio": "1440 / 1920"
+      },
+      {
+        "id": "yanting-overview-01",
+        "title": "界面总览",
+        "caption": "",
+        "sceneKey": "overview-01",
+        "imageUrl": "/images/works/yanting/overview-01.webp",
+        "group": "界面总览",
+        "aspectRatio": "1920 / 4400"
+      },
+      {
+        "id": "yanting-screen-01",
+        "title": "漫游首页",
+        "caption": "",
+        "sceneKey": "screen-01",
+        "imageUrl": "/images/works/yanting/screen-01.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "yanting-screen-02",
+        "title": "沿河三站",
+        "caption": "",
+        "sceneKey": "screen-02",
+        "imageUrl": "/images/works/yanting/screen-02.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "yanting-screen-03",
+        "title": "雨打青瓦",
+        "caption": "",
+        "sceneKey": "screen-03",
+        "imageUrl": "/images/works/yanting/screen-03.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "yanting-screen-04",
+        "title": "屋檐手记",
+        "caption": "",
+        "sceneKey": "screen-04",
+        "imageUrl": "/images/works/yanting/screen-04.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "yanting-screen-05",
+        "title": "漫游到石桥",
+        "caption": "",
+        "sceneKey": "screen-05",
+        "imageUrl": "/images/works/yanting/screen-05.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "yanting-screen-06",
+        "title": "桥下摇橹",
+        "caption": "",
+        "sceneKey": "screen-06",
+        "imageUrl": "/images/works/yanting/screen-06.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "yanting-screen-07",
+        "title": "石桥手记",
+        "caption": "",
+        "sceneKey": "screen-07",
+        "imageUrl": "/images/works/yanting/screen-07.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "yanting-screen-08",
+        "title": "漫游到茶窗",
+        "caption": "",
+        "sceneKey": "screen-08",
+        "imageUrl": "/images/works/yanting/screen-08.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "yanting-screen-09",
+        "title": "茶窗煮水",
+        "caption": "",
+        "sceneKey": "screen-09",
+        "imageUrl": "/images/works/yanting/screen-09.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "yanting-screen-10",
+        "title": "茶窗手记",
+        "caption": "",
+        "sceneKey": "screen-10",
+        "imageUrl": "/images/works/yanting/screen-10.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "yanting-screen-11",
+        "title": "声音册初页",
+        "caption": "",
+        "sceneKey": "screen-11",
+        "imageUrl": "/images/works/yanting/screen-11.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "yanting-screen-12",
+        "title": "屋檐已入册",
+        "caption": "",
+        "sceneKey": "screen-12",
+        "imageUrl": "/images/works/yanting/screen-12.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "yanting-screen-13",
+        "title": "收下第一声",
+        "caption": "",
+        "sceneKey": "screen-13",
+        "imageUrl": "/images/works/yanting/screen-13.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "yanting-screen-14",
+        "title": "雨声集齐",
+        "caption": "",
+        "sceneKey": "screen-14",
+        "imageUrl": "/images/works/yanting/screen-14.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "yanting-screen-15",
+        "title": "我的漫游",
+        "caption": "",
+        "sceneKey": "screen-15",
+        "imageUrl": "/images/works/yanting/screen-15.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "yanting-screen-16",
+        "title": "暂停聆听",
+        "caption": "",
+        "sceneKey": "screen-16",
+        "imageUrl": "/images/works/yanting/screen-16.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      }
+    ],
+    "entries": [],
+    "published": true,
+    "revision": 1
+  },
+  {
+    "id": 202,
+    "slug": "yunxiu",
+    "title": "云岫馆藏｜掌中赏器",
+    "featuredOrder": 3,
+    "summary": "像翻画册一样逛陶瓷、书画、青铜和玉器，近看器形、釉色与纹样。",
+    "whatItDoes": "《云岫馆藏》把藏品分进陶瓷、书画、青铜和玉器四个馆。可以从首页挑一件感兴趣的藏品，进入详情看青瓷瓶的开片和圈足，也可以展开一幅山水长卷，或把喜欢的器物收入收藏。",
+    "implementationNotes": "我定下暖纸和工笔插画的视觉方向，迭代了首页分类入口、精选藏品陈列和器物详情。最终交付 Figma 原型，包含 15 个功能界面和 1 张启动封面。",
+    "categories": [
+      "ui-design"
+    ],
+    "archetype": "mobile-portrait",
+    "techStack": [
+      "Figma"
+    ],
+    "coverMatGradient": "#f2efe9",
+    "coverCropPosition": "center",
+    "coverSceneKey": "cover",
+    "coverImageUrl": "/images/works/yunxiu/cover.jpg",
+    "screenshots": [
+      {
+        "id": "yunxiu-cover",
+        "title": "云岫馆藏",
+        "caption": "一册掌中的器物画集。",
+        "imageUrl": "/images/works/yunxiu/cover.jpg",
+        "sceneKey": "cover",
+        "aspectRatio": "1440 / 1920",
+        "group": "发布图"
+      },
+      {
+        "id": "yunxiu-poster-02",
+        "title": "初入云岫",
+        "caption": "",
+        "sceneKey": "poster-02",
+        "imageUrl": "/images/works/yunxiu/poster-02.webp",
+        "group": "发布图",
+        "aspectRatio": "1440 / 1920"
+      },
+      {
+        "id": "yunxiu-01",
+        "title": "一器一釉",
+        "caption": "从陶瓷馆走近青瓷瓶，细看釉面开片。",
+        "imageUrl": "/images/works/yunxiu/01.jpg",
+        "sceneKey": "01",
+        "aspectRatio": "1440 / 1920",
+        "group": "发布图"
+      },
+      {
+        "id": "yunxiu-02",
+        "title": "案头读画",
+        "caption": "在书画馆展卷，从墨兰到山水。",
+        "imageUrl": "/images/works/yunxiu/02.jpg",
+        "sceneKey": "02",
+        "aspectRatio": "1440 / 1920",
+        "group": "发布图"
+      },
+      {
+        "id": "yunxiu-poster-05",
+        "title": "镜背观纹",
+        "caption": "",
+        "sceneKey": "poster-05",
+        "imageUrl": "/images/works/yunxiu/poster-05.webp",
+        "group": "发布图",
+        "aspectRatio": "1440 / 1920"
+      },
+      {
+        "id": "yunxiu-poster-06",
+        "title": "琢玉成璧",
+        "caption": "",
+        "sceneKey": "poster-06",
+        "imageUrl": "/images/works/yunxiu/poster-06.webp",
+        "group": "发布图",
+        "aspectRatio": "1440 / 1920"
+      },
+      {
+        "id": "yunxiu-poster-07",
+        "title": "山水入卷",
+        "caption": "",
+        "sceneKey": "poster-07",
+        "imageUrl": "/images/works/yunxiu/poster-07.webp",
+        "group": "发布图",
+        "aspectRatio": "1440 / 1920"
+      },
+      {
+        "id": "yunxiu-poster-08",
+        "title": "循名寻器",
+        "caption": "",
+        "sceneKey": "poster-08",
+        "imageUrl": "/images/works/yunxiu/poster-08.webp",
+        "group": "发布图",
+        "aspectRatio": "1440 / 1920"
+      },
+      {
+        "id": "yunxiu-03",
+        "title": "三器细看",
+        "caption": "比较玉璧、青瓷与铜镜的细部。",
+        "imageUrl": "/images/works/yunxiu/03.jpg",
+        "sceneKey": "03",
+        "aspectRatio": "1440 / 1920",
+        "group": "发布图"
+      },
+      {
+        "id": "yunxiu-poster-10",
+        "title": "掌中珍藏",
+        "caption": "",
+        "sceneKey": "poster-10",
+        "imageUrl": "/images/works/yunxiu/poster-10.webp",
+        "group": "发布图",
+        "aspectRatio": "1440 / 1920"
+      },
+      {
+        "id": "yunxiu-overview-01",
+        "title": "界面总览",
+        "caption": "",
+        "sceneKey": "overview-01",
+        "imageUrl": "/images/works/yunxiu/overview-01.webp",
+        "group": "界面总览",
+        "aspectRatio": "1766 / 3931"
+      },
+      {
+        "id": "yunxiu-screen-01",
+        "title": "启动封面",
+        "caption": "",
+        "sceneKey": "screen-01",
+        "imageUrl": "/images/works/yunxiu/screen-01.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1688"
+      },
+      {
+        "id": "yunxiu-screen-02",
+        "title": "首页",
+        "caption": "",
+        "sceneKey": "screen-02",
+        "imageUrl": "/images/works/yunxiu/screen-02.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1688"
+      },
+      {
+        "id": "yunxiu-screen-03",
+        "title": "馆藏总览",
+        "caption": "",
+        "sceneKey": "screen-03",
+        "imageUrl": "/images/works/yunxiu/screen-03.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1688"
+      },
+      {
+        "id": "yunxiu-screen-04",
+        "title": "陶瓷馆",
+        "caption": "",
+        "sceneKey": "screen-04",
+        "imageUrl": "/images/works/yunxiu/screen-04.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1688"
+      },
+      {
+        "id": "yunxiu-screen-05",
+        "title": "书画馆",
+        "caption": "",
+        "sceneKey": "screen-05",
+        "imageUrl": "/images/works/yunxiu/screen-05.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1688"
+      },
+      {
+        "id": "yunxiu-screen-06",
+        "title": "青铜馆",
+        "caption": "",
+        "sceneKey": "screen-06",
+        "imageUrl": "/images/works/yunxiu/screen-06.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1688"
+      },
+      {
+        "id": "yunxiu-screen-07",
+        "title": "玉器馆",
+        "caption": "",
+        "sceneKey": "screen-07",
+        "imageUrl": "/images/works/yunxiu/screen-07.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1688"
+      },
+      {
+        "id": "yunxiu-screen-08",
+        "title": "青瓷瓶详情",
+        "caption": "",
+        "sceneKey": "screen-08",
+        "imageUrl": "/images/works/yunxiu/screen-08.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1688"
+      },
+      {
+        "id": "yunxiu-screen-09",
+        "title": "玉璧详情",
+        "caption": "",
+        "sceneKey": "screen-09",
+        "imageUrl": "/images/works/yunxiu/screen-09.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1688"
+      },
+      {
+        "id": "yunxiu-screen-10",
+        "title": "墨兰图页",
+        "caption": "",
+        "sceneKey": "screen-10",
+        "imageUrl": "/images/works/yunxiu/screen-10.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1688"
+      },
+      {
+        "id": "yunxiu-screen-11",
+        "title": "铜镜详情",
+        "caption": "",
+        "sceneKey": "screen-11",
+        "imageUrl": "/images/works/yunxiu/screen-11.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1688"
+      },
+      {
+        "id": "yunxiu-screen-12",
+        "title": "釉面细读",
+        "caption": "",
+        "sceneKey": "screen-12",
+        "imageUrl": "/images/works/yunxiu/screen-12.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1688"
+      },
+      {
+        "id": "yunxiu-screen-13",
+        "title": "山水入卷",
+        "caption": "",
+        "sceneKey": "screen-13",
+        "imageUrl": "/images/works/yunxiu/screen-13.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1688"
+      },
+      {
+        "id": "yunxiu-screen-14",
+        "title": "搜索",
+        "caption": "",
+        "sceneKey": "screen-14",
+        "imageUrl": "/images/works/yunxiu/screen-14.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1688"
+      },
+      {
+        "id": "yunxiu-screen-15",
+        "title": "搜索结果",
+        "caption": "",
+        "sceneKey": "screen-15",
+        "imageUrl": "/images/works/yunxiu/screen-15.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1688"
+      },
+      {
+        "id": "yunxiu-screen-16",
+        "title": "我的收藏",
+        "caption": "",
+        "sceneKey": "screen-16",
+        "imageUrl": "/images/works/yunxiu/screen-16.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1688"
+      }
+    ],
+    "entries": [],
+    "published": true,
+    "revision": 1
+  },
+  {
+    "id": 201,
+    "slug": "chahou",
+    "title": "茶候｜江南茶事",
+    "featuredOrder": null,
+    "summary": "从茶山辨叶到茶席排器，把一席茶事做成可以边翻边试的游册。",
+    "whatItDoes": "《茶候》把认茶、制茶和入席做成一本可翻阅的游册。可以在地图上点选茶山，对照龙井与祁红的干茶和汤色，再把茶器摆上席，给这次体验留一张品茗笺。",
+    "implementationNotes": "我确定了茶文化方向，逐轮核对功能页，将最初的 8 页扩充为 16 个独立页面。Figma 原型可以演示山场点选、茶样对照、辨汤和茶席排器。",
+    "categories": [
+      "ui-design"
+    ],
+    "archetype": "mobile-portrait",
+    "techStack": [
+      "Figma"
+    ],
+    "coverMatGradient": "#f2efe9",
+    "coverCropPosition": "center",
+    "coverSceneKey": "cover",
+    "coverImageUrl": "/images/works/chahou/cover.jpg",
+    "screenshots": [
+      {
+        "id": "chahou-cover",
+        "title": "茶候",
+        "caption": "翻开江南茶事游册。",
+        "imageUrl": "/images/works/chahou/cover.jpg",
+        "sceneKey": "cover",
+        "aspectRatio": "1440 / 1920",
+        "group": "发布图"
+      },
+      {
+        "id": "chahou-poster-02",
+        "title": "入卷逛茶舍",
+        "caption": "",
+        "sceneKey": "poster-02",
+        "imageUrl": "/images/works/chahou/poster-02.webp",
+        "group": "发布图",
+        "aspectRatio": "1440 / 1920"
+      },
+      {
+        "id": "chahou-01",
+        "title": "一册识两茶",
+        "caption": "对照西湖龙井与祁门红茶的茶样。",
+        "imageUrl": "/images/works/chahou/01.jpg",
+        "sceneKey": "01",
+        "aspectRatio": "1440 / 1920",
+        "group": "发布图"
+      },
+      {
+        "id": "chahou-poster-04",
+        "title": "一叶过青锅",
+        "caption": "",
+        "sceneKey": "poster-04",
+        "imageUrl": "/images/works/chahou/poster-04.webp",
+        "group": "发布图",
+        "aspectRatio": "1440 / 1920"
+      },
+      {
+        "id": "chahou-poster-05",
+        "title": "一器入茶席",
+        "caption": "",
+        "sceneKey": "poster-05",
+        "imageUrl": "/images/works/chahou/poster-05.webp",
+        "group": "发布图",
+        "aspectRatio": "1440 / 1920"
+      },
+      {
+        "id": "chahou-poster-06",
+        "title": "留一张品茗笺",
+        "caption": "",
+        "sceneKey": "poster-06",
+        "imageUrl": "/images/works/chahou/poster-06.webp",
+        "group": "发布图",
+        "aspectRatio": "1440 / 1920"
+      },
+      {
+        "id": "chahou-02",
+        "title": "游册寻山",
+        "caption": "沿山场地图寻找茶乡站点。",
+        "imageUrl": "/images/works/chahou/02.jpg",
+        "sceneKey": "02",
+        "aspectRatio": "1440 / 1920",
+        "group": "发布图"
+      },
+      {
+        "id": "chahou-poster-08",
+        "title": "春采辨叶",
+        "caption": "",
+        "sceneKey": "poster-08",
+        "imageUrl": "/images/works/chahou/poster-08.webp",
+        "group": "发布图",
+        "aspectRatio": "1440 / 1920"
+      },
+      {
+        "id": "chahou-03",
+        "title": "辨汤排器",
+        "caption": "先辨汤色，再安排席上的茶器。",
+        "imageUrl": "/images/works/chahou/03.jpg",
+        "sceneKey": "03",
+        "aspectRatio": "1440 / 1920",
+        "group": "发布图"
+      },
+      {
+        "id": "chahou-poster-10",
+        "title": "茶点与风味",
+        "caption": "",
+        "sceneKey": "poster-10",
+        "imageUrl": "/images/works/chahou/poster-10.webp",
+        "group": "发布图",
+        "aspectRatio": "1440 / 1920"
+      },
+      {
+        "id": "chahou-overview-01",
+        "title": "界面总览",
+        "caption": "",
+        "sceneKey": "overview-01",
+        "imageUrl": "/images/works/chahou/overview-01.webp",
+        "group": "界面总览",
+        "aspectRatio": "1910 / 4240"
+      },
+      {
+        "id": "chahou-screen-01",
+        "title": "入卷",
+        "caption": "",
+        "sceneKey": "screen-01",
+        "imageUrl": "/images/works/chahou/screen-01.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "chahou-screen-02",
+        "title": "茶舍",
+        "caption": "",
+        "sceneKey": "screen-02",
+        "imageUrl": "/images/works/chahou/screen-02.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "chahou-screen-03",
+        "title": "茶叶谱",
+        "caption": "",
+        "sceneKey": "screen-03",
+        "imageUrl": "/images/works/chahou/screen-03.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "chahou-screen-04",
+        "title": "茶样档案",
+        "caption": "",
+        "sceneKey": "screen-04",
+        "imageUrl": "/images/works/chahou/screen-04.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "chahou-screen-05",
+        "title": "制茶手记",
+        "caption": "",
+        "sceneKey": "screen-05",
+        "imageUrl": "/images/works/chahou/screen-05.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "chahou-screen-06",
+        "title": "茶器小集",
+        "caption": "",
+        "sceneKey": "screen-06",
+        "imageUrl": "/images/works/chahou/screen-06.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "chahou-screen-07",
+        "title": "开席候汤",
+        "caption": "",
+        "sceneKey": "screen-07",
+        "imageUrl": "/images/works/chahou/screen-07.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "chahou-screen-08",
+        "title": "品茗茶笺",
+        "caption": "",
+        "sceneKey": "screen-08",
+        "imageUrl": "/images/works/chahou/screen-08.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "chahou-screen-09",
+        "title": "游册目录",
+        "caption": "",
+        "sceneKey": "screen-09",
+        "imageUrl": "/images/works/chahou/screen-09.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "chahou-screen-10",
+        "title": "山场寻茶",
+        "caption": "",
+        "sceneKey": "screen-10",
+        "imageUrl": "/images/works/chahou/screen-10.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "chahou-screen-11",
+        "title": "春采月历",
+        "caption": "",
+        "sceneKey": "screen-11",
+        "imageUrl": "/images/works/chahou/screen-11.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "chahou-screen-12",
+        "title": "茶样对照",
+        "caption": "",
+        "sceneKey": "screen-12",
+        "imageUrl": "/images/works/chahou/screen-12.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "chahou-screen-13",
+        "title": "辨汤小试",
+        "caption": "",
+        "sceneKey": "screen-13",
+        "imageUrl": "/images/works/chahou/screen-13.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "chahou-screen-14",
+        "title": "茶席排器",
+        "caption": "",
+        "sceneKey": "screen-14",
+        "imageUrl": "/images/works/chahou/screen-14.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "chahou-screen-15",
+        "title": "茶点配席",
+        "caption": "",
+        "sceneKey": "screen-15",
+        "imageUrl": "/images/works/chahou/screen-15.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      },
+      {
+        "id": "chahou-screen-16",
+        "title": "风味记签",
+        "caption": "",
+        "sceneKey": "screen-16",
+        "imageUrl": "/images/works/chahou/screen-16.webp",
+        "group": "App 单屏",
+        "aspectRatio": "780 / 1600"
+      }
+    ],
+    "entries": [],
+    "published": true,
+    "revision": 1
+  },
+  {
+    "id": 193,
+    "slug": "glass-table",
+    "title": "放射纹玻璃桌｜材质建模",
+    "summary": "两种玻璃材质沿椭圆桌面向外展开，近看每块白色捶打纹都比灰面高出半毫米。",
+    "whatItDoes": "沿 DWG 的放射线建立桌面分块，保留椭圆外圈和细边线。整体视图看纹样分布，斜近景看玻璃侧壁如何在转角衔接。",
+    "implementationNotes": "按反馈调整灰色哑光面和白色捶打纹的位置，将 73 块白面做成 0.5 毫米的实体凸起，再用低机位检查交界处。",
+    "categories": [
+      "3d-modeling"
+    ],
+    "archetype": "model-gallery",
+    "featuredOrder": null,
+    "coverMatGradient": "#eceae5",
+    "coverCropPosition": "center",
+    "coverSceneKey": "cover",
+    "coverImageUrl": "/images/works/glass-table/cover.webp",
+    "screenshots": [
+      {
+        "id": "glass-table-cover",
+        "title": "整桌斜俯视",
+        "caption": "从上方看完整的放射状分块。",
+        "aspectRatio": "16 / 10",
+        "sceneKey": "cover",
+        "imageUrl": "/images/works/glass-table/cover.webp",
+        "group": "模型图"
+      },
+      {
+        "id": "glass-table-01",
+        "title": "桌边斜近景",
+        "caption": "同时观察桌边厚度和两种材质。",
+        "aspectRatio": "16 / 10",
+        "sceneKey": "01",
+        "imageUrl": "/images/works/glass-table/01.webp",
+        "group": "模型图"
+      },
+      {
+        "id": "glass-table-02",
+        "title": "低角度台阶",
+        "caption": "交界处的窄亮边显出半毫米高差。",
+        "aspectRatio": "16 / 10",
+        "sceneKey": "02",
+        "imageUrl": "/images/works/glass-table/02.webp",
+        "group": "模型图"
+      },
+      {
+        "id": "glass-table-03",
+        "title": "分块转角",
+        "caption": "凸起的侧壁沿着白色玻璃转折。",
+        "aspectRatio": "16 / 10",
+        "sceneKey": "03",
+        "imageUrl": "/images/works/glass-table/03.webp",
+        "group": "模型图"
+      }
+    ],
+    "techStack": [
+      "SketchUp"
+    ],
+    "entries": [],
+    "published": true,
+    "revision": 1
+  },
+  {
+    "id": 192,
+    "slug": "community-station",
+    "title": "共享驿站｜窗带与屋顶改造",
+    "summary": "三处窗带加上木格栅，屋顶布置廊架、长凳与种植池。",
+    "whatItDoes": "在原有建筑模型上调整窗边和屋顶。暖棕色竖格栅围在茶灰玻璃外侧，上下两层在立面上对齐。",
+    "implementationNotes": "根据圈注确定三处窗带的改造范围。长翼上设置条形采光顶，在主屋面安排廊架和休息区，并给前凸体量加入低矮绿化。",
+    "categories": [
+      "3d-modeling"
+    ],
+    "archetype": "model-gallery",
+    "featuredOrder": null,
+    "coverMatGradient": "#eceae5",
+    "coverCropPosition": "center",
+    "coverSceneKey": "cover",
+    "coverImageUrl": "/images/works/community-station/cover.webp",
+    "screenshots": [
+      {
+        "id": "community-station-cover",
+        "title": "整体鸟瞰",
+        "caption": "改造后的立面与屋顶。",
+        "aspectRatio": "2200 / 1180",
+        "sceneKey": "cover",
+        "imageUrl": "/images/works/community-station/cover.webp",
+        "group": "模型图"
+      },
+      {
+        "id": "community-station-01",
+        "title": "三处窗带",
+        "caption": "观察格栅、内退玻璃与米白收边。",
+        "aspectRatio": "2200 / 1180",
+        "sceneKey": "01",
+        "imageUrl": "/images/works/community-station/01.webp",
+        "group": "模型图"
+      },
+      {
+        "id": "community-station-02",
+        "title": "屋顶俯视",
+        "caption": "沿长翼查看采光顶、廊架和种植池的布局。",
+        "aspectRatio": "2200 / 1180",
+        "sceneKey": "02",
+        "imageUrl": "/images/works/community-station/02.webp",
+        "group": "模型图"
+      }
+    ],
+    "techStack": [
+      "SketchUp"
+    ],
+    "entries": [],
+    "published": true,
+    "revision": 1
+  },
+  {
+    "id": 191,
+    "slug": "stone-tea-garden",
+    "title": "石庭茶语｜枯山水庭院",
+    "summary": "从鸟瞰移到茶席视角，看景石、苔岛与环形砂纹如何组成庭院主景。",
+    "whatItDoes": "这组图来自庭院调整后的模型。砂面留出空白，三组景石错落分布，从茶席上可以看到它们不同的前后关系。",
+    "implementationNotes": "在既有庭院模型上将景石移入砂庭，调整苔岛和砂纹，并据此制作彩色总平面、模型截图、渲染图和庭院漫游。",
+    "categories": [
+      "3d-modeling"
+    ],
+    "archetype": "model-gallery",
+    "featuredOrder": null,
+    "coverMatGradient": "#eceae5",
+    "coverCropPosition": "center",
+    "coverSceneKey": "cover",
+    "coverImageUrl": "/images/works/stone-tea-garden/cover.webp",
+    "screenshots": [
+      {
+        "id": "stone-tea-garden-cover",
+        "title": "鸟瞰全庭",
+        "caption": "从上方看砂庭与茶席的位置。",
+        "aspectRatio": "16 / 9",
+        "sceneKey": "cover",
+        "imageUrl": "/images/works/stone-tea-garden/cover.webp",
+        "group": "模型图"
+      },
+      {
+        "id": "stone-tea-garden-01",
+        "title": "枯山水主景",
+        "caption": "沿砂纹观察三组景石的疏密。",
+        "aspectRatio": "16 / 9",
+        "sceneKey": "01",
+        "imageUrl": "/images/works/stone-tea-garden/01.webp",
+        "group": "模型图"
+      },
+      {
+        "id": "stone-tea-garden-02",
+        "title": "苔岛置石",
+        "caption": "从近处看景石和苔面边缘。",
+        "aspectRatio": "16 / 9",
+        "sceneKey": "02",
+        "imageUrl": "/images/works/stone-tea-garden/02.webp",
+        "group": "模型图"
+      },
+      {
+        "id": "stone-tea-garden-03",
+        "title": "从茶席望庭",
+        "caption": "在人的视高下看庭院主景。",
+        "aspectRatio": "16 / 9",
+        "sceneKey": "03",
+        "imageUrl": "/images/works/stone-tea-garden/03.webp",
+        "group": "模型图"
+      }
+    ],
+    "techStack": [
+      "SketchUp"
+    ],
+    "entries": [],
+    "published": true,
+    "revision": 1
+  }
+]

@@ -100,12 +100,11 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="max-w-[1140px] mx-auto px-4 sm:px-8 py-5 sm:py-9 space-y-6 sm:space-y-9">
+  <div class="portfolio-home">
     <SiteHeader
       :profile="SITE_PROFILE"
-      :total-works="PORTFOLIO_WORKS.length"
       @open-contact="contactOpen = true"
-      @select-category="handleSelectCategory"
+      @browse="scrollToResults"
     />
 
     <!-- 仅在「全部」视图展示精选作品；无精选时组件内部自动隐藏 -->
@@ -119,7 +118,6 @@ onMounted(async () => {
     <section ref="resultsSectionRef" id="works-results" class="space-y-5 scroll-mt-4">
       <CategoryFilterBar
         :active-category="activeCategory"
-        :total-matching="filteredWorks.length"
         :category-counts="categoryCounts"
         @select="handleSelectCategory"
       />
@@ -146,7 +144,7 @@ onMounted(async () => {
       </div>
 
       <!-- 作品网格（桌面 3 列 / 平板 2 列 / 手机 1 列） -->
-      <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+      <div v-else class="catalog-grid">
         <WorkCard
           v-for="work in paginatedWorks"
           :key="work.id"
@@ -163,7 +161,7 @@ onMounted(async () => {
     </section>
 
     <footer
-      class="pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs border-t"
+      class="mt-12 pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs border-t"
       style="border-color: var(--site-border); color: var(--site-ink-muted)"
     >
       <span>{{ SITE_PROFILE.siteName }}</span>
@@ -172,3 +170,12 @@ onMounted(async () => {
     <ContactModal :open="contactOpen" :profile="SITE_PROFILE" @close="contactOpen = false" />
   </div>
 </template>
+
+<style scoped>
+.portfolio-home { max-width: 1320px; margin: auto; padding: 0 clamp(16px, 4.5vw, 64px) 32px; }
+.catalog-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 22px; }
+#works-results { margin-top: 30px; }
+@media (max-width: 940px) { .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; } }
+@media (max-width: 360px) { .catalog-grid { grid-template-columns: 1fr; } }
+</style>

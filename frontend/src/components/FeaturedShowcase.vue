@@ -4,248 +4,72 @@ import type { WorkItem } from '@/types/portfolio';
 import { CATEGORY_LABEL_MAP } from '@/data/portfolio';
 import WorkScenePreview from './WorkScenePreview.vue';
 
-const props = defineProps<{
-  featuredWorks: WorkItem[];
-}>();
-
-const emit = defineEmits<{
-  openWork: [slug: string];
-}>();
-
-const leadShotIndex = ref(0);
-
-const leadWork = computed(() => props.featuredWorks[0]);
-const secondaryWorks = computed(() => props.featuredWorks.slice(1));
-const leadShots = computed(() => {
-  const shots = leadWork.value?.screenshots ?? [];
-  const cover = shots.find(s => s.imageUrl === leadWork.value?.coverImageUrl);
-  return (cover ? [cover, ...shots.filter(s => s !== cover)] : shots).slice(0, 3);
-});
-const activeLeadShot = computed(() => leadShots.value[leadShotIndex.value] ?? leadShots.value[0]);
+const props = defineProps<{ featuredWorks: WorkItem[] }>();
+const emit = defineEmits<{ openWork: [slug: string] }>();
+const selectedSlug = ref('');
+const work = computed(() => props.featuredWorks.find(item => item.slug === selectedSlug.value) ?? props.featuredWorks[0]);
+const titleParts = computed(() => work.value?.title.split('｜') ?? []);
+const screens = computed(() => work.value?.screenshots.filter(shot => shot.group === 'App 单屏' && shot.imageUrl).slice(0, 3) ?? []);
 </script>
 
 <template>
-  <section v-if="featuredWorks.length > 0 && leadWork" class="space-y-3.5">
-    <div class="flex items-center justify-between px-1">
-      <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--site-ink-muted)">
-        精选作品
-      </h2>
-      <span class="hidden sm:inline text-xs" style="color: var(--site-ink-muted)">
-        选择作品查看详情
-      </span>
-    </div>
-
-    <!-- 只有 1 件精选时：全宽主视觉卡片 -->
-    <article
-      v-if="secondaryWorks.length === 0"
-      class="bento-card rounded-[26px] sm:rounded-[28px] p-3 sm:p-3.5 cursor-pointer grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch"
-      @click="emit('openWork', leadWork.slug)"
-    >
-      <div
-        class="lg:col-span-7 relative aspect-[16/10] rounded-[18px] sm:rounded-[20px] overflow-hidden"
-        :style="{ background: leadWork.coverMatGradient }"
-      >
-        <div class="bento-stage w-full h-full">
-          <WorkScenePreview
-            :scene-key="activeLeadShot?.sceneKey ?? leadWork.coverSceneKey"
-            :image-url="activeLeadShot?.imageUrl ?? leadWork.coverImageUrl"
-            :alt="leadWork.title"
-            :crop-position="leadWork.coverCropPosition"
-            :preserve-ratio="leadWork.categories.includes('ui-design')"
-            size="card"
-            :priority="true"
-          />
-        </div>
-        <span
-          class="absolute top-3 left-3 text-xs font-semibold px-2.5 py-1 rounded-full bg-white/90 shadow-sm z-10"
-          style="color: var(--site-accent)"
-        >
-          精选主推
-        </span>
-        <div
-          v-if="leadShots.length > 1"
-          class="hidden sm:flex absolute bottom-3 left-3 z-10 items-center gap-1 px-2 py-1 rounded-full bg-white/85 backdrop-blur-md shadow-sm"
-          @click.stop
-        >
-          <button
-            v-for="(shot, idx) in leadShots"
-            :key="shot.id"
-            type="button"
-            class="px-2 py-0.5 rounded-full text-xs font-medium transition-colors"
-            :style="
-              idx === leadShotIndex
-                ? 'background: var(--site-accent); color: var(--site-accent-ink);'
-                : 'color: var(--site-ink-secondary);'
-            "
-            @click="leadShotIndex = idx"
-          >
-            图{{ idx + 1 }}
-          </button>
-        </div>
-        <span
-          class="hover-reveal hidden sm:inline-block absolute bottom-3 right-3 px-3 py-1 rounded-full bg-white/95 text-xs font-semibold shadow-md z-10"
-          style="color: var(--site-ink)"
-        >
-          查看作品 ↗
-        </span>
+  <section v-if="work" class="showcase" aria-label="精选作品">
+    <div class="spread">
+      <div class="story">
+        <p class="kicker"><span></span>精选作品 <i>/</i> {{ work.categories.map(cat => CATEGORY_LABEL_MAP[cat]).join(' · ') }}</p>
+        <h2>{{ titleParts[0] }}<small v-if="titleParts.length > 1">{{ titleParts.slice(1).join('｜') }}</small></h2>
+        <p class="summary">{{ work.summary }}</p>
+        <button class="read" type="button" @click="emit('openWork', work.slug)">查看作品 <span aria-hidden="true">↗</span></button>
       </div>
-
-      <div class="lg:col-span-5 px-2 pb-1 lg:py-4 lg:pr-4 flex flex-col justify-between gap-4">
-        <div class="space-y-3">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span
-              v-for="cat in leadWork.categories"
-              :key="cat"
-              class="text-xs px-2.5 py-0.5 rounded-full font-medium"
-              style="background: var(--site-surface-muted); color: var(--site-ink-secondary)"
-            >
-              {{ CATEGORY_LABEL_MAP[cat] }}
-            </span>
-          </div>
-          <h3 class="text-lg sm:text-2xl font-bold tracking-tight" style="letter-spacing: -0.02em">
-            {{ leadWork.title }}
-          </h3>
-          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--site-ink-secondary)">
-            {{ leadWork.summary }}
-          </p>
-        </div>
-        <div class="flex items-center justify-between gap-3">
-          <button type="button" class="btn-gradient-accent text-xs font-semibold px-5 py-2.5 rounded-full">
-            查看作品 →
-          </button>
-          <span class="text-xs font-medium" style="color: var(--site-ink-muted)">
-            {{ leadWork.screenshots.length }} 张运行截图
-          </span>
-        </div>
-      </div>
-    </article>
-
-    <!-- 2～3 件精选时：桌面端左大右堆叠 Bento，手机端垂直排列 -->
-    <div v-else class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-stretch">
-      <!-- 左侧大卡（第 1 件给最大展示面积） -->
-      <article
-        class="lg:col-span-7 bento-card rounded-[26px] sm:rounded-[28px] p-3 sm:p-3.5 cursor-pointer flex flex-col justify-between"
-        @click="emit('openWork', leadWork.slug)"
-      >
-        <div
-          class="relative aspect-[16/10] w-full rounded-[18px] sm:rounded-[20px] overflow-hidden"
-          :style="{ background: leadWork.coverMatGradient }"
-        >
-          <div class="bento-stage w-full h-full">
-            <WorkScenePreview
-              :scene-key="activeLeadShot?.sceneKey ?? leadWork.coverSceneKey"
-              :image-url="activeLeadShot?.imageUrl ?? leadWork.coverImageUrl"
-              :alt="leadWork.title"
-              :crop-position="leadWork.coverCropPosition"
-              :preserve-ratio="leadWork.categories.includes('ui-design')"
-              size="card"
-              :priority="true"
-            />
-          </div>
-          <span
-            class="absolute top-3 left-3 text-xs font-semibold px-2.5 py-1 rounded-full bg-white/90 shadow-sm z-10"
-            style="color: var(--site-accent)"
-          >
-            精选 #1
-          </span>
-          <div
-            v-if="leadShots.length > 1"
-            class="hidden sm:flex absolute bottom-3 left-3 z-10 items-center gap-1 px-2 py-1 rounded-full bg-white/85 backdrop-blur-md shadow-sm"
-            @click.stop
-          >
-            <button
-              v-for="(shot, idx) in leadShots"
-              :key="shot.id"
-              type="button"
-              class="px-2 py-0.5 rounded-full text-xs font-medium transition-colors"
-              :style="
-                idx === leadShotIndex
-                  ? 'background: var(--site-accent); color: var(--site-accent-ink);'
-                  : 'color: var(--site-ink-secondary);'
-              "
-              @click="leadShotIndex = idx"
-            >
-              图{{ idx + 1 }}
-            </button>
-          </div>
-          <span
-            class="hover-reveal hidden sm:inline-block absolute bottom-3 right-3 px-3 py-1 rounded-full bg-white/95 text-xs font-semibold shadow-md z-10"
-            style="color: var(--site-ink)"
-          >
-            查看作品 ↗
-          </span>
-        </div>
-
-        <div class="px-2 pt-3.5 pb-1 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-          <div class="space-y-1.5 min-w-0">
-            <div class="flex flex-wrap items-center gap-2">
-              <h3 class="text-base sm:text-xl font-bold tracking-tight" style="letter-spacing: -0.02em">
-                {{ leadWork.title }}
-              </h3>
-              <span
-                v-for="cat in leadWork.categories"
-                :key="cat"
-                class="text-xs px-2.5 py-0.5 rounded-full font-medium"
-                style="background: var(--site-surface-muted); color: var(--site-ink-secondary)"
-              >
-                {{ CATEGORY_LABEL_MAP[cat] }}
-              </span>
-            </div>
-            <p class="text-xs leading-relaxed clamp-2" style="color: var(--site-ink-secondary)">
-              {{ leadWork.summary }}
-            </p>
-          </div>
-          <button
-            type="button"
-            class="btn-gradient-accent self-start sm:self-auto shrink-0 text-xs font-semibold px-4 sm:px-5 py-2 sm:py-2.5 rounded-full"
-          >
-            查看作品 →
-          </button>
-        </div>
-      </article>
-
-      <!-- 右侧辅助精显卡 -->
-      <div class="lg:col-span-5 flex flex-col gap-3.5 lg:gap-5">
-        <article
-          v-for="(work, idx) in secondaryWorks"
-          :key="work.id"
-          class="bento-card rounded-[22px] sm:rounded-[24px] p-2.5 sm:p-3 cursor-pointer flex-1 flex items-center gap-3.5 sm:gap-4"
-          @click="emit('openWork', work.slug)"
-        >
-          <div
-            class="w-32 sm:w-44 aspect-[16/10] rounded-[14px] sm:rounded-[16px] overflow-hidden shrink-0"
-            :style="{ background: work.coverMatGradient }"
-          >
-            <div class="bento-stage w-full h-full">
-              <WorkScenePreview
-                :scene-key="work.coverSceneKey"
-                :image-url="work.coverImageUrl"
-                :alt="work.title"
-                :crop-position="work.coverCropPosition"
-                :preserve-ratio="work.categories.includes('ui-design')"
-                size="thumb"
-              />
-            </div>
-          </div>
-          <div class="min-w-0 flex-1 space-y-1.5 pr-1">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="text-xs font-bold" style="color: var(--site-accent)">精选 #{{ idx + 2 }}</span>
-              <span
-                v-for="cat in work.categories"
-                :key="cat"
-                class="text-xs px-2 py-0.5 rounded-full font-medium"
-                style="background: var(--site-surface-muted); color: var(--site-ink-secondary)"
-              >
-                {{ CATEGORY_LABEL_MAP[cat] }}
-              </span>
-            </div>
-            <h4 class="text-sm sm:text-base font-bold tracking-tight truncate">{{ work.title }}</h4>
-            <p class="text-xs clamp-2 leading-relaxed" style="color: var(--site-ink-secondary)">
-              {{ work.summary }}
-            </p>
-          </div>
-        </article>
+      <div class="visual" :class="{ 'single-cover': screens.length < 2 }">
+        <template v-if="screens.length >= 2">
+          <img v-for="shot in screens" :key="shot.id" :src="shot.imageUrl" :alt="shot.title" class="screen" />
+        </template>
+        <WorkScenePreview v-else :scene-key="work.coverSceneKey" :image-url="work.coverImageUrl" :alt="work.title"
+          :crop-position="work.coverCropPosition" :preserve-ratio="work.categories.includes('ui-design')" :priority="true" size="card" />
       </div>
     </div>
+    <nav v-if="featuredWorks.length > 1" class="selection" aria-label="切换精选作品">
+      <button v-for="item in featuredWorks" :key="item.id" type="button"
+        :aria-pressed="work.id === item.id" @click="selectedSlug = item.slug">
+        <span class="marker" aria-hidden="true"></span>{{ item.title.split('｜')[0] }}
+      </button>
+    </nav>
   </section>
 </template>
+
+<style scoped>
+.showcase { margin: clamp(18px, 3vw, 38px) 0 clamp(36px, 5vw, 66px); border-radius: 14px; overflow: hidden; background: #203947; color: #fffdf5; }
+.spread { display: grid; grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr); }
+.story { padding: clamp(32px, 4.8vw, 70px); align-self: center; }
+.kicker { display: flex; gap: 10px; align-items: center; font-size: 12px; color: #dfded1; letter-spacing: .07em; }
+.kicker span { width: 24px; height: 1px; background: #ddc5a1; }
+.kicker i { color: #9aa8ab; }
+h2 { margin: 23px 0 14px; font: 600 clamp(40px, 5.4vw, 80px)/1.12 'Songti SC','Noto Serif CJK SC',serif; overflow-wrap: anywhere; }
+h2 small { display: block; font-size: .43em; margin-top: 12px; letter-spacing: .07em; }
+.summary { max-width: 33em; color: #e0e8e8; font-size: 14px; line-height: 1.85; }
+.read { margin-top: 25px; display: inline-flex; align-items: center; gap: 25px; background: #f7f3e7; color: #213b47; padding: 11px 18px; border-radius: 5px; font-size: 14px; font-weight: 650; }
+.read:hover { background: white; }
+.visual { position: relative; isolation: isolate; overflow: hidden; min-width: 0; min-height: 355px; display: flex; align-items: center; justify-content: center; gap: 2.2%; background: radial-gradient(ellipse at 52% 52%,#65848c,#3b5966 60%,#2a4654); }
+.visual::before { content: ''; position: absolute; z-index: -1; inset: -50%; background: repeating-radial-gradient(ellipse at 44% 74%, transparent 0 43px, #c5d4d019 44px 45px, transparent 46px 76px); transform: rotate(-17deg); }
+.screen { display: block; width: 25%; max-height: 344px; object-fit: contain; border-radius: 7px; box-shadow: 0 12px 25px #10242f70; transform: translateY(14%) rotate(-5deg); }
+.screen:nth-child(2) { transform: translateY(-5%) rotate(-5deg); }
+.screen:nth-child(3) { transform: translateY(7%) rotate(-5deg); }
+.single-cover > :deep(*) { position: absolute; inset: 0; }
+.selection { display: flex; border-top: 1px solid #ffffff30; background: #1b313c; }
+.selection button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 14px 8px; font-size: 13px; color: #cbd6d7; }
+.selection button + button { border-left: 1px solid #ffffff24; }
+.selection button[aria-pressed=true], .selection button:hover { background: #304b57; color: white; }
+.marker { border: 1px solid currentColor; width: 7px; height: 7px; border-radius: 50%; flex: none; }
+[aria-pressed=true] .marker { background: #e5c795; border-color: #e5c795; }
+@media (max-width: 700px) {
+  .spread { grid-template-columns: 1fr; }
+  .story { padding: 26px; }
+  h2 { margin: 13px 0 9px; font-size: 40px; }
+  h2 small { display: inline; margin-left: 10px; }
+  .read { margin-top: 15px; }
+  .visual { min-height: 0; height: clamp(210px, 51vw, 310px); }
+  .screen { width: auto; max-width: 26%; height: 84%; }
+  .selection button { padding: 13px 4px; }
+}
+</style>

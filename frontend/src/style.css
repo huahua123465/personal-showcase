@@ -38,6 +38,11 @@ body {
   color: var(--site-ink);
 }
 
+.site-canvas:has(.portfolio-home) {
+  background: #f7f7f1;
+  color: #203038;
+}
+
 /* 温润陶瓷 Bento 静态面板与交互卡片 */
 .bento-panel,
 .bento-card {

@@ -1,40 +1,42 @@
-# 个人开发作品展示站（Personal Showcase）
+# 个人作品展示站
 
-基于 [个人开发作品展示站策划书.md](./个人开发作品展示站策划书.md) 构建的个人软件作品展示站，采用单仓库多目录结构：
+Vue 3、TypeScript 和 Vite 构建的个人作品集。目前收录四套界面设计和三个三维建模案例。首页精选依次为《染青》《檐听》《云岫馆藏》，《茶候》收录在作品列表。
 
-- `frontend/`：第 1 阶段前台应用（Vue 3 + TypeScript + Vite + Tailwind CSS，温润陶瓷 Bento 网格风格）
-- `backend/`：第 2 阶段待接入（Python Django + SQLite + Django Admin + 文件下载鉴权）
-- `deploy/`：VPS 同步构建脚本与 Nginx 配置示例
+## 在另一台电脑运行
 
-## 当前进度（阶段 1：可点击的 Vue 前台原型）
+准备 Git、Node.js 22 和 npm，并使用有仓库读取权限的 GitHub 账号。首次下载后，从前端目录启动本机预览。
 
-已实现范围：
-- 首页：站主简介、精选作品（1～3 件自适应，无精选自动隐藏）、分类筛选（`全部 / Java / Python / 小程序 / 安卓 / 鸿蒙`）、全部作品（按首次发布时间与 ID 倒序，每页 12 件，不足一页隐藏分页）
-- URL 状态与位置恢复：分类与页码写入查询参数（如 `/?category=java`），进入详情后返回保留筛选并恢复原滚动位置
-- 作品详情页（`/works/:slug`）：固定可分享路径，展示用途、分类、主图与优先体验入口，结构化呈现「它能做什么 / 实际效果怎样 / 我怎么试」，支持工具运行前后对比、小程序步骤与码、安装包版本与适用系统信息
-- 截图大图灯箱：保留原图比例预览，支持触屏滑动、键盘 `←` / `→` 切换与 `Esc` 关闭
-- 示例素材标注：当前使用 6 件内置示例作品（明确标注为示例素材，正式上线前替换为真实作品与截图）
-
----
-
-## 本地或 VPS 构建预览
-
-> 环境要求：Node.js `>= 18.18`（推荐 v20 / v22 LTS）
-
-```bash
-cd frontend
-npm install
-npm run dev       # 本地开发预览
-npm run typecheck # TypeScript 类型检查
-npm run build     # 生成静态产物 frontend/dist
+```sh
+git clone https://github.com/huahua123465/personal-showcase.git
+cd personal-showcase/frontend
+npm ci
+npm run dev -- --host 127.0.0.1 --port 5180
 ```
 
-### VPS 拉取与低内存构建示例
+打开 [首页](http://127.0.0.1:5180/) 或 [三维建模分类](http://127.0.0.1:5180/?category=3d-modeling)。终端会显示实际监听地址。
 
-项目已提供 [deploy/sync_and_build.sh](./deploy/sync_and_build.sh)，构建时通过 `NODE_OPTIONS="--max-old-space-size=1024"` 限制内存峰值，生成静态目录 `frontend/dist` 后即退出，不常驻 Node 进程：
+## 同步已有副本
 
-```bash
+在已克隆仓库的根目录执行以下命令。
+
+```sh
+git switch main
+git pull --ff-only origin main
+cd frontend
+npm ci
+npm run dev -- --host 127.0.0.1 --port 5180
+```
+
+## 同步到静态站点服务器
+
+在服务器上的仓库根目录运行已有的同步构建脚本。它会拉取更新、安装依赖并生成静态站点。
+
+```sh
 bash deploy/sync_and_build.sh
 ```
 
-Nginx 静态托管示例见 [deploy/nginx.preview.conf.example](./deploy/nginx.preview.conf.example)（注意配置 `try_files $uri $uri/ /index.html;` 以支持 `/works/:slug` 刷新）。
+将 Nginx 的站点根目录指向该副本的 `frontend/dist`。首次配置时按实际域名和路径调整 [Nginx 配置示例](deploy/nginx.preview.conf.example)，保留回退到 `index.html` 的规则，使作品详情链接可以直接打开或刷新。已有站点使用该静态目录时，脚本构建完成后即可刷新查看。
+
+## 作品内容
+
+界面设计文案在 `frontend/src/data/designWorks.ts`，建模文案在 `frontend/src/data/modelWorks.ts`，对应展示图在 `frontend/public/images/works/`。仓库只使用可公开展示的图片，不需要安装 Figma 或 SketchUp。

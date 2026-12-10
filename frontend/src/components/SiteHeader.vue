@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { CategoryKey, SiteProfile } from '@/types/portfolio';
-import { CATEGORIES } from '@/data/mockPortfolio';
+import { CATEGORIES } from '@/data/portfolio';
 
 defineProps<{
   profile: SiteProfile;

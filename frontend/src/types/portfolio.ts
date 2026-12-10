@@ -1,4 +1,4 @@
-export type CategoryKey = 'all' | 'java' | 'python' | 'miniprogram' | 'android' | 'harmonyos';
+export type CategoryKey = 'all' | 'ui-design' | '3d-modeling';
 
 export type WorkCategoryKey = Exclude<CategoryKey, 'all'>;
 
@@ -53,6 +53,7 @@ export interface WorkEntry {
 }
 
 export type WorkArchetype =
+  | 'model-gallery'
   | 'mobile-portrait'
   | 'before-after'
   | 'desktop-ui'
@@ -77,15 +78,15 @@ export interface WorkItem {
   summary: string;
   categories: WorkCategoryKey[];
   featuredOrder: number | null;
-  firstPublishedAt: string;
-  updatedAt: string;
+  firstPublishedAt?: string;
+  updatedAt?: string;
   archetype: WorkArchetype;
   coverMatGradient: string;
   coverCropPosition: string;
   coverSceneKey: string;
   coverImageUrl?: string;
   whatItDoes: string;
-  howToTry: string;
+  howToTry?: string;
   implementationNotes?: string;
   techStack?: string[];
   devReflections?: string;

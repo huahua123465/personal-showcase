@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import type { CategoryKey } from '@/types/portfolio';
-import { CATEGORIES } from '@/data/mockPortfolio';
+import { CATEGORIES } from '@/data/portfolio';
 
 const props = defineProps<{
   activeCategory: CategoryKey;

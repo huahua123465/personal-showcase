@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import type { WorkItem } from '@/types/portfolio';
-import { CATEGORY_LABEL_MAP } from '@/data/mockPortfolio';
+import { CATEGORY_LABEL_MAP } from '@/data/portfolio';
+import WorkCard from './WorkCard.vue';
 import WorkScenePreview from './WorkScenePreview.vue';
 
 const props = defineProps<{
@@ -30,13 +31,17 @@ const activeLeadShot = computed(() => {
         精选作品
       </h2>
       <span class="hidden sm:inline text-xs" style="color: var(--site-ink-muted)">
-        点击任意作品查看运行效果与试用入口
+        选择作品查看详情
       </span>
+    </div>
+
+    <div v-if="featuredWorks.every(work => work.categories.includes('ui-design'))" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <WorkCard v-for="work in featuredWorks" :key="work.id" :work="work" @open-work="emit('openWork', $event)" />
     </div>
 
     <!-- 只有 1 件精选时：全宽主视觉卡片 -->
     <article
-      v-if="secondaryWorks.length === 0"
+      v-else-if="secondaryWorks.length === 0"
       class="bento-card rounded-[26px] sm:rounded-[28px] p-3 sm:p-3.5 cursor-pointer grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch"
       @click="emit('openWork', leadWork.slug)"
     >

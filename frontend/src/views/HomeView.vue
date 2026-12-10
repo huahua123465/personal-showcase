@@ -4,13 +4,13 @@ import { useRoute, useRouter } from 'vue-router';
 import type { CategoryKey } from '@/types/portfolio';
 import {
   CATEGORIES,
-  MOCK_WORKS,
+  PORTFOLIO_WORKS,
   PAGE_SIZE,
   SITE_PROFILE,
   filterWorksByCategory,
   getFeaturedWorks,
   isValidCategoryKey,
-} from '@/data/mockPortfolio';
+} from '@/data/portfolio';
 import { consumePendingScrollY, saveListPosition } from '@/composables/useListRestore';
 import SiteHeader from '@/components/SiteHeader.vue';
 import ContactModal from '@/components/ContactModal.vue';
@@ -30,9 +30,9 @@ const activeCategory = computed<CategoryKey>(() => {
   return isValidCategoryKey(raw) ? raw : 'all';
 });
 
-const featuredWorks = computed(() => getFeaturedWorks(MOCK_WORKS));
+const featuredWorks = computed(() => getFeaturedWorks(PORTFOLIO_WORKS));
 
-const filteredWorks = computed(() => filterWorksByCategory(MOCK_WORKS, activeCategory.value));
+const filteredWorks = computed(() => filterWorksByCategory(PORTFOLIO_WORKS, activeCategory.value));
 
 const totalPages = computed(() => Math.max(1, Math.ceil(filteredWorks.value.length / PAGE_SIZE)));
 
@@ -50,7 +50,7 @@ const paginatedWorks = computed(() => {
 const categoryCounts = computed<Record<CategoryKey, number>>(() => {
   const counts = {} as Record<CategoryKey, number>;
   for (const cat of CATEGORIES) {
-    counts[cat.key] = filterWorksByCategory(MOCK_WORKS, cat.key).length;
+    counts[cat.key] = filterWorksByCategory(PORTFOLIO_WORKS, cat.key).length;
   }
   return counts;
 });
@@ -103,7 +103,7 @@ onMounted(async () => {
   <div class="max-w-[1140px] mx-auto px-4 sm:px-8 py-5 sm:py-9 space-y-6 sm:space-y-9">
     <SiteHeader
       :profile="SITE_PROFILE"
-      :total-works="MOCK_WORKS.length"
+      :total-works="PORTFOLIO_WORKS.length"
       @open-contact="contactOpen = true"
       @select-category="handleSelectCategory"
     />
@@ -134,7 +134,7 @@ onMounted(async () => {
         </div>
         <p class="text-base font-bold">该分类下暂无公开作品</p>
         <p class="text-xs" style="color: var(--site-ink-muted)">
-          站主尚未在该技术栈发布作品，可以先看看其他项目。
+          站主尚未在该分类发布作品，可以先看看其他项目。
         </p>
         <button
           type="button"
@@ -166,8 +166,7 @@ onMounted(async () => {
       class="pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs border-t"
       style="border-color: var(--site-border); color: var(--site-ink-muted)"
     >
-      <span>{{ SITE_PROFILE.siteName }} · 第 1 阶段前台原型</span>
-      <span>当前内置为示例素材，正式发布前由站主通过后台替换</span>
+      <span>{{ SITE_PROFILE.siteName }}</span>
     </footer>
 
     <ContactModal :open="contactOpen" :profile="SITE_PROFILE" @close="contactOpen = false" />

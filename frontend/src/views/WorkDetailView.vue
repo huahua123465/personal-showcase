@@ -2,7 +2,7 @@
 import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import type { WorkCategoryKey, WorkEntry } from '@/types/portfolio';
-import { CATEGORY_LABEL_MAP, SITE_PROFILE, findWorkBySlug } from '@/data/mockPortfolio';
+import { CATEGORY_LABEL_MAP, SITE_PROFILE, findWorkBySlug } from '@/data/portfolio';
 import { readSavedListState } from '@/composables/useListRestore';
 import WorkScenePreview from '@/components/WorkScenePreview.vue';
 import ScreenshotLightbox from '@/components/ScreenshotLightbox.vue';
@@ -17,6 +17,9 @@ const router = useRouter();
 const currentSlug = computed(() => props.slug ?? String(route.params.slug ?? ''));
 const work = computed(() => findWorkBySlug(currentSlug.value));
 
+const isModel = computed(() => work.value?.categories.includes('3d-modeling'));
+const isDesign = computed(() => work.value?.categories.includes('ui-design'));
+const hasGalleryCover = computed(() => isDesign.value || isModel.value);
 const lightboxOpen = ref(false);
 const lightboxIndex = ref(0);
 const lastTriggerElement = ref<HTMLElement | null>(null);
@@ -170,7 +173,7 @@ function formatDate(iso: string): string {
               >
                 {{ CATEGORY_LABEL_MAP[cat] }}
               </button>
-              <span class="text-xs ml-1" style="color: var(--site-ink-muted)">
+              <span v-if="work.firstPublishedAt" class="text-xs ml-1" style="color: var(--site-ink-muted)">
                 首次发布于 {{ formatDate(work.firstPublishedAt) }}
               </span>
             </div>
@@ -240,13 +243,13 @@ function formatDate(iso: string): string {
       <!-- 正文 1：它能做什么 -->
       <section class="bento-panel rounded-[26px] p-5 sm:p-6 space-y-3">
         <h2 class="text-base font-bold tracking-tight" style="color: var(--site-accent)">
-          它能做什么
+          {{ hasGalleryCover ? '作品介绍' : '它能做什么' }}
         </h2>
         <p class="text-sm leading-relaxed" style="color: var(--site-ink-secondary)">
           {{ work.whatItDoes }}
         </p>
         <div v-if="work.techStack?.length" class="pt-1 flex flex-wrap items-center gap-1.5">
-          <span class="text-xs mr-1" style="color: var(--site-ink-muted)">核心技术栈：</span>
+          <span class="text-xs mr-1" style="color: var(--site-ink-muted)">{{ hasGalleryCover ? '制作工具' : '核心技术栈' }}</span>
           <span
             v-for="tech in work.techStack"
             :key="tech"
@@ -262,10 +265,10 @@ function formatDate(iso: string): string {
       <section class="space-y-4">
         <div class="flex items-center justify-between px-1">
           <h2 class="text-base font-bold tracking-tight" style="color: var(--site-accent)">
-            实际效果怎样
+            {{ isModel ? '模型图集' : isDesign ? '设计图集' : '实际效果怎样' }}
           </h2>
           <span class="text-xs" style="color: var(--site-ink-muted)">
-            共 {{ work.screenshots.length }} 张展示截图 · 点击任意一张可放大阅读
+            共 {{ work.screenshots.length - (hasGalleryCover ? 1 : 0) }} 张展示图 · 点击任意一张可放大阅读
           </span>
         </div>
 
@@ -412,7 +415,7 @@ function formatDate(iso: string): string {
         <!-- 按站主设置的顺序展示的截图画册 -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
           <article
-            v-for="(shot, idx) in work.screenshots"
+            v-for="(shot, idx) in (hasGalleryCover ? work.screenshots.slice(1) : work.screenshots)"
             :key="shot.id"
             class="bento-card rounded-[24px] p-3 flex flex-col justify-between space-y-3"
           >
@@ -420,7 +423,7 @@ function formatDate(iso: string): string {
               type="button"
               class="group relative w-full rounded-[16px] overflow-hidden block text-left focus:outline-none focus:ring-2"
               :style="{ background: work.coverMatGradient, aspectRatio: shot.aspectRatio }"
-              @click="openLightbox(idx, $event)"
+              @click="openLightbox(hasGalleryCover ? idx + 1 : idx, $event)"
             >
               <div class="bento-stage w-full h-full">
                 <WorkScenePreview
@@ -437,7 +440,7 @@ function formatDate(iso: string): string {
                 class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-white/90 text-xs font-semibold shadow-sm"
                 style="color: var(--site-ink)"
               >
-                {{ idx + 1 }} / {{ work.screenshots.length }}
+                {{ idx + 1 }} / {{ work.screenshots.length - (hasGalleryCover ? 1 : 0) }}
               </span>
               <span
                 class="hover-reveal hidden sm:inline-block absolute bottom-2.5 right-2.5 px-3 py-1 rounded-full bg-slate-900/75 text-white text-xs font-medium"
@@ -457,7 +460,7 @@ function formatDate(iso: string): string {
       </section>
 
       <!-- 正文 3：我怎么试（优先入口外的其余入口 + 附件信息） -->
-      <section class="bento-panel rounded-[26px] p-5 sm:p-6 space-y-4">
+      <section v-if="work.howToTry || work.entries.length" class="bento-panel rounded-[26px] p-5 sm:p-6 space-y-4">
         <h2 class="text-base font-bold tracking-tight" style="color: var(--site-accent)">
           我怎么试
         </h2>
@@ -504,7 +507,7 @@ function formatDate(iso: string): string {
         class="grid grid-cols-1 md:grid-cols-2 gap-4"
       >
         <div v-if="work.implementationNotes" class="bento-panel rounded-[24px] p-5 space-y-2">
-          <h3 class="text-sm font-bold">实现思路</h3>
+          <h3 class="text-sm font-bold">{{ isModel ? '建模过程' : isDesign ? '设计过程' : '实现思路' }}</h3>
           <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--site-ink-secondary)">
             {{ work.implementationNotes }}
           </p>

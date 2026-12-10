@@ -2,9 +2,9 @@ import { createApp } from 'vue';
 import App from './App.vue';
 import router from './router';
 import './style.css';
-import { refreshPortfolio } from './data/portfolio';
+import { loadInitialPortfolio, refreshPortfolio } from './data/portfolio';
 
-refreshPortfolio().then(() => {
+loadInitialPortfolio().then(() => {
   createApp(App).use(router).mount('#app');
   window.addEventListener('focus', () => { void refreshPortfolio().catch(console.error); });
 }).catch(() => {

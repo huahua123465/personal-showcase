@@ -102,7 +102,7 @@ const terminalCmd = computed(() => {
   <!-- 阶段 2 接入真实上传图片后直接展示真实截图 -->
   <img
     v-if="imageUrl"
-    :src="imageUrl"
+    :src="isModal ? imageUrl : imageUrl + '?preview=1'"
     :alt="alt || '作品运行截图'"
     :loading="priority ? 'eager' : 'lazy'"
     decoding="async"

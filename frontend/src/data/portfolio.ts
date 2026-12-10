@@ -52,6 +52,13 @@ export function isValidCategoryKey(value: unknown): value is CategoryKey {
 }
 
 export const PORTFOLIO_WORKS = reactive<WorkItem[]>([]);
+export async function loadInitialPortfolio() {
+  const initial = document.getElementById('published-works')?.textContent;
+  const works: WorkItem[] | null = initial ? JSON.parse(initial) : null;
+  if (works === null) return refreshPortfolio();
+  PORTFOLIO_WORKS.splice(0, PORTFOLIO_WORKS.length, ...works);
+}
+
 export async function refreshPortfolio() {
   const response = await fetch(import.meta.env.BASE_URL + 'content/catalog.json', { cache: 'no-store' });
   if (!response.ok) throw new Error('无法读取作品目录');

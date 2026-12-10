@@ -1,9 +1,24 @@
-import { createReadStream, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { createReadStream, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
+import { rename, rm } from 'node:fs/promises';
 import { join, extname } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import sharp from 'sharp';
 import { administrator, fail } from './auth.mjs';
 import { imageFile, openStore, runtimeRoot, uploadedImage } from './storage.mjs';
+
+async function previewFile(file, sourceStat) {
+  const preview = file + '.preview-v1.webp';
+  if (existsSync(preview) && statSync(preview).mtimeMs >= sourceStat.mtimeMs) return preview;
+  const temporary = preview + '.' + randomUUID();
+  try {
+    await sharp(file).rotate().resize({ width: 760, height: 1100, fit: 'inside', withoutEnlargement: true })
+      .webp({ quality: 78 }).toFile(temporary);
+    await rename(temporary, preview);
+    return preview;
+  } finally {
+    await rm(temporary, { force: true });
+  }
+}
 
 const uploads = join(runtimeRoot, 'uploads');
 async function body(req, limit) {
@@ -87,10 +102,24 @@ export function portfolioService(origin) {
         if (!file || !existsSync(file) || (!auth.signedIn(req) && !published().some(w => w.screenshots.some(s => s.imageUrl === path)))) {
           return json(res, { error: '图片不存在' }, 404);
         }
-        res.setHeader('Content-Type', 'image/' + (extname(file) === '.jpg' ? 'jpeg' : extname(file).slice(1)));
+        const preview = req.url.endsWith('?preview=1');
+        const source = statSync(file);
+        const etag = 'W/"' + source.size + '-' + source.mtimeMs + (preview ? '-preview-v1' : '') + '"';
+        res.setHeader('ETag', etag);
         res.setHeader('Cache-Control', 'private, no-cache');
         res.setHeader('X-Content-Type-Options', 'nosniff');
-        return createReadStream(file).on('error', () => res.destroy()).pipe(res);
+        if (req.headers['if-none-match'] === etag) {
+          res.writeHead(304);
+          return res.end();
+        }
+        let served = file;
+        if (preview) {
+          try { served = await previewFile(file, source); }
+          catch (err) { console.error('生成预览图失败', err.message); }
+        }
+        res.setHeader('Content-Type', 'image/' + (extname(served) === '.jpg' ? 'jpeg' : extname(served).slice(1)));
+        if (req.method === 'HEAD') return res.end();
+        return createReadStream(served).on('error', () => res.destroy()).pipe(res);
       }
       if (!path.startsWith('/api/')) return next();
       if (url.protocol === 'http:' && !['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress)) fail('本地后台仅限本机访问', 403);
@@ -117,5 +146,5 @@ export function portfolioService(origin) {
       json(res, { error: err.status ? err.message : '操作失败，请重试' }, err.status || 500);
     }
   }
-  return { handle, close: () => store.db.close() };
+  return { handle, published, close: () => store.db.close() };
 }

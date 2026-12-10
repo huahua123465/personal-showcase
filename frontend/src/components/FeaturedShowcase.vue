@@ -23,7 +23,7 @@ const screens = computed(() => work.value?.screenshots.filter(shot => shot.group
       </div>
       <div class="visual" :class="{ 'single-cover': screens.length < 2 }">
         <template v-if="screens.length >= 2">
-          <img v-for="shot in screens" :key="shot.id" :src="shot.imageUrl" :alt="shot.title" class="screen" />
+          <img v-for="shot in screens" :key="shot.id" :src="shot.imageUrl + '?preview=1'" :alt="shot.title" class="screen" />
         </template>
         <WorkScenePreview v-else :scene-key="work.coverSceneKey" :image-url="work.coverImageUrl" :alt="work.title"
           :crop-position="work.coverCropPosition" :preserve-ratio="work.categories.includes('ui-design')" :priority="true" size="card" />

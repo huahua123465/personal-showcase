@@ -1,5 +1,5 @@
 import { createServer } from 'node:http';
-import { createReadStream, existsSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync } from 'node:fs';
 import { join, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { portfolioService } from './portfolio.mjs';
@@ -11,6 +11,7 @@ if (process.env.NODE_ENV === 'production' && (!origin.startsWith('https://') || 
 }
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 if (!existsSync(join(dist, 'index.html'))) throw new Error('请先运行 npm run build');
+const template = readFileSync(join(dist, 'index.html'), 'utf8');
 const service = portfolioService(origin);
 const mime = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html; charset=utf-8', '.svg': 'image/svg+xml' };
 const server = createServer((req, res) => {
@@ -27,6 +28,10 @@ const server = createServer((req, res) => {
     res.setHeader('Content-Type', mime[extname(file)]);
     res.setHeader('Cache-Control', asset ? 'public, max-age=31536000, immutable' : 'no-cache');
     if (req.method === 'HEAD') return res.end();
+    if (page) {
+      const catalog = JSON.stringify(service.published()).replaceAll('<', '\\u003c');
+      return res.end(template.replace('id="published-works">null<', () => 'id="published-works">' + catalog + '<'));
+    }
     createReadStream(file).on('error', () => res.destroy()).pipe(res);
   });
 });

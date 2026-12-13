@@ -5,6 +5,9 @@ import type { WorkCategoryKey, WorkEntry } from '@/types/portfolio';
 import { CATEGORY_LABEL_MAP, SITE_PROFILE, findWorkBySlug } from '@/data/portfolio';
 import { readSavedListState } from '@/composables/useListRestore';
 import WorkScenePreview from '@/components/WorkScenePreview.vue';
+import SiteHeader from '@/components/SiteHeader.vue';
+import ContactModal from '@/components/ContactModal.vue';
+import ProjectArt from '@/components/ProjectArt.vue';
 import ScreenshotLightbox from '@/components/ScreenshotLightbox.vue';
 
 const props = defineProps<{
@@ -23,7 +26,9 @@ const hasGalleryCover = computed(() => isDesign.value || isModel.value);
 const lightboxOpen = ref(false);
 const lightboxIndex = ref(0);
 const lastTriggerElement = ref<HTMLElement | null>(null);
-const copied = ref(false);
+const shareText = ref('复制链接');
+const gallerySection = ref<HTMLElement>();
+const contactOpen = ref(false);
 const entryFeedback = ref('');
 const diffViewMode = ref<'split' | 'before' | 'after'>('split');
 
@@ -42,9 +47,11 @@ const coverIndex = computed(() => Math.max(0, work.value?.screenshots.findIndex(
 const leadScreenshot = computed(() => work.value?.screenshots[coverIndex.value]);
 const group = ref('');
 const groups = computed(() => [...new Set(work.value?.screenshots.map(s => s.group).filter(Boolean))]);
-const gallery = computed(() => (work.value?.screenshots ?? []).map((shot, index) => ({ shot, index }))
-  .filter(({ shot }) => !group.value || group.value === shot.group));
-watch(currentSlug, () => { group.value = ''; });
+const gallery = computed(() => (work.value?.screenshots ?? []).filter(shot => !group.value || group.value === shot.group));
+watch([currentSlug, groups], () => {
+  if (!groups.value.includes(group.value)) group.value = '';
+  if (lightboxIndex.value >= gallery.value.length) lightboxIndex.value = 0;
+});
 
 function updatePageTitle() {
   if (work.value) {
@@ -59,6 +66,10 @@ watch(work, updatePageTitle, { immediate: true });
 onMounted(() => {
   updatePageTitle();
 });
+
+function toTop() {
+  window.scrollTo(0, 0);
+}
 
 function goBackToList() {
   const saved = readSavedListState();
@@ -75,14 +86,17 @@ function goToCategory(category: WorkCategoryKey) {
 
 async function copyShareLink() {
   try {
-    await navigator.clipboard?.writeText(window.location.href);
+    await navigator.clipboard.writeText(window.location.href);
+    shareText.value = '链接已复制';
   } catch {
-    // 剪贴板权限受限时仍给与视觉反馈
+    shareText.value = '请复制地址栏网址';
   }
-  copied.value = true;
-  window.setTimeout(() => {
-    copied.value = false;
-  }, 1800);
+  window.setTimeout(() => { shareText.value = '复制链接'; }, 2000);
+}
+
+function openCover(event: MouseEvent) {
+  group.value = '';
+  openLightbox(coverIndex.value, event);
 }
 
 function openLightbox(index: number, event?: MouseEvent) {
@@ -118,29 +132,9 @@ function formatDate(iso: string): string {
 </script>
 
 <template>
-  <div class="max-w-[1040px] mx-auto px-4 sm:px-8 py-5 sm:py-9 space-y-6">
-    <!-- 顶部返回与固定地址栏 -->
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <button
-        type="button"
-        class="bento-panel inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold hover:opacity-85 transition-opacity"
-        @click="goBackToList"
-      >
-        <span>←</span>
-        <span>返回作品列表</span>
-      </button>
-
-      <button
-        v-if="work"
-        type="button"
-        class="bento-panel px-3.5 py-2 rounded-full text-xs font-mono transition-opacity hover:opacity-85 truncate max-w-full"
-        style="color: var(--site-ink-secondary)"
-        @click="copyShareLink"
-      >
-        {{ copied ? `✓ 已复制分享链接 /works/${work.slug}` : `🔗 /works/${work.slug}` }}
-      </button>
-    </div>
-
+  <div class="portfolio-page">
+    <SiteHeader :profile="SITE_PROFILE" detail @browse="goBackToList" @open-contact="contactOpen = true" />
+    <ContactModal :open="contactOpen" :profile="SITE_PROFILE" @close="contactOpen = false" />
     <!-- 未找到作品兜底 -->
     <div v-if="!work" class="bento-panel rounded-[28px] p-10 sm:p-14 text-center space-y-4">
       <div
@@ -164,118 +158,49 @@ function formatDate(iso: string): string {
 
     <!-- 作品完整详情 -->
     <template v-else>
-      <!-- 详情开头：标题、用途、分类、主图与优先体验入口 -->
-      <header class="bento-panel rounded-[28px] p-4 sm:p-6 space-y-5">
-        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
-          <div class="space-y-2.5 min-w-0">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button
-                v-for="cat in work.categories"
-                :key="cat"
-                type="button"
-                class="text-xs px-2.5 py-0.5 rounded-full font-semibold transition-opacity hover:opacity-80"
-                style="background: var(--site-accent-soft); color: var(--site-accent)"
-                @click="goToCategory(cat)"
-              >
-                {{ CATEGORY_LABEL_MAP[cat] }}
-              </button>
-              <span v-if="work.firstPublishedAt" class="text-xs ml-1" style="color: var(--site-ink-muted)">
-                首次发布于 {{ formatDate(work.firstPublishedAt) }}
-              </span>
-            </div>
-
-            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight" style="letter-spacing: -0.025em">
-              {{ work.title }}
-            </h1>
-            <p class="text-sm sm:text-base leading-relaxed" style="color: var(--site-ink-secondary)">
-              {{ work.summary }}
-            </p>
+      <section class="overview">
+        <div class="intro">
+          <div class="meta">
+            <button v-for="cat in work.categories" :key="cat" @click="goToCategory(cat)">{{ CATEGORY_LABEL_MAP[cat] }}</button>
+            <span v-for="tool in work.techStack" :key="tool">{{ tool }}</span>
+            <time v-if="work.firstPublishedAt">{{ formatDate(work.firstPublishedAt) }}</time>
           </div>
-
-          <div
-            v-if="primaryEntry"
-            class="flex flex-col items-start md:items-end gap-1.5 shrink-0"
-          >
-            <button
-              type="button"
-              class="btn-gradient-accent text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full"
-              @click="triggerEntry(primaryEntry)"
-            >
-              {{ primaryEntry.label }} ↗
-            </button>
-            <span v-if="primaryEntry.attachment" class="text-xs" style="color: var(--site-ink-muted)">
-              {{ primaryEntry.attachment.version }} · {{ primaryEntry.attachment.platform }} ·
-              {{ primaryEntry.attachment.sizeText }}
-            </span>
-            <span v-else-if="primaryEntry.qrLabel" class="text-xs" style="color: var(--site-ink-muted)">
-              {{ primaryEntry.qrLabel }}
-            </span>
+          <h1>{{ work.title }}</h1>
+          <p>{{ work.summary }}</p>
+          <div class="notes">
+            <h2>{{ hasGalleryCover ? '作品介绍' : '功能介绍' }}</h2>
+            <p>{{ work.whatItDoes }}</p>
+            <template v-if="work.implementationNotes">
+              <h2>{{ isModel ? '建模过程' : isDesign ? '设计过程' : '实现思路' }}</h2>
+              <p>{{ work.implementationNotes }}</p>
+            </template>
+            <template v-if="work.devReflections">
+              <h2>开发心得</h2>
+              <p>{{ work.devReflections }}</p>
+            </template>
           </div>
+          <div class="actions">
+            <button v-if="primaryEntry" @click="triggerEntry(primaryEntry)">{{ primaryEntry.label }} ↗</button>
+            <button v-if="gallery.length" @click="gallerySection?.scrollIntoView()">浏览图集 ↓</button>
+            <button aria-live="polite" @click="copyShareLink">{{ shareText }}</button>
+          </div>
+          <p v-if="entryFeedback" role="status">{{ entryFeedback }}</p>
         </div>
-
-        <!-- 主图展示（点击可打开灯箱） -->
-        <button
-          v-if="leadScreenshot"
-          type="button"
-          class="group relative block w-full aspect-[16/10] rounded-[20px] overflow-hidden text-left focus:outline-none focus:ring-2"
-          :style="{ background: work.coverMatGradient }"
-          @click="openLightbox(coverIndex, $event)"
-        >
-          <WorkScenePreview
-            :scene-key="leadScreenshot.sceneKey"
-            :image-url="leadScreenshot.imageUrl"
-            :alt="leadScreenshot.title"
-            :archive-diff-mode="diffViewMode === 'before' ? 'before' : 'after'"
-            size="modal"
-            :priority="true"
-            :preserve-ratio="true"
-          />
-          <span
-            class="absolute bottom-3 right-3 px-3.5 py-1.5 rounded-full bg-slate-900/75 text-white text-xs font-medium backdrop-blur-sm transition-transform group-hover:scale-105"
-          >
-            点击查看大图 🔍
-          </span>
+        <button v-if="leadScreenshot" type="button" class="cover" aria-label="查看封面原图" @click="openCover">
+          <ProjectArt :work="work" />
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M11 16v-5h5M20 11h5v5M25 20v5h-5M16 25h-5v-5"/>
+          </svg>
         </button>
-
-        <div
-          v-if="entryFeedback"
-          class="rounded-2xl px-4 py-3 text-xs font-medium"
-          style="background: var(--site-accent-soft); color: var(--site-accent)"
-        >
-          {{ entryFeedback }}
-        </div>
-      </header>
-
-      <!-- 正文 1：它能做什么 -->
-      <section class="bento-panel rounded-[26px] p-5 sm:p-6 space-y-3">
-        <h2 class="text-base font-bold tracking-tight" style="color: var(--site-accent)">
-          {{ hasGalleryCover ? '作品介绍' : '它能做什么' }}
-        </h2>
-        <p class="text-sm leading-relaxed" style="color: var(--site-ink-secondary)">
-          {{ work.whatItDoes }}
-        </p>
-        <div v-if="work.techStack?.length" class="pt-1 flex flex-wrap items-center gap-1.5">
-          <span class="text-xs mr-1" style="color: var(--site-ink-muted)">{{ hasGalleryCover ? '制作工具' : '核心技术栈' }}</span>
-          <span
-            v-for="tech in work.techStack"
-            :key="tech"
-            class="text-xs px-2.5 py-0.5 rounded-full font-medium"
-            style="background: var(--site-surface-muted); color: var(--site-ink-secondary)"
-          >
-            {{ tech }}
-          </span>
-        </div>
       </section>
 
-      <!-- 正文 2：实际效果怎样 -->
-      <section class="space-y-4">
-        <div class="flex items-center justify-between px-1">
-          <h2 class="text-base font-bold tracking-tight" style="color: var(--site-accent)">
-            {{ isModel ? '模型图集' : isDesign ? '设计图集' : '实际效果怎样' }}
-          </h2>
-          <span class="text-xs" style="color: var(--site-ink-muted)">
-            共 {{ work.screenshots.length }} 张展示图 · 点击任意一张可放大阅读
-          </span>
+      <section id="gallery" ref="gallerySection">
+        <div v-if="work.screenshots.length" class="toolbar">
+          <h2>{{ isModel ? '模型图集' : isDesign ? '设计图集' : '作品图集' }}<sup>{{ gallery.length }}</sup></h2>
+          <div v-if="groups.length > 1" role="group" aria-label="筛选图集">
+            <button v-for="item in ['', ...groups]" :key="item || 'all'" type="button"
+              :aria-pressed="item === group" @click="group = item || ''">{{ item || '全部' }}</button>
+          </div>
         </div>
 
         <!-- Java / Python 工具专属：输入与输出并排对比（窄屏自动上下排列） -->
@@ -418,54 +343,17 @@ function formatDate(iso: string): string {
           </div>
         </div>
 
-        <!-- 按站主设置的顺序展示的截图画册 -->
-        <div v-if="groups.length > 1" class="flex flex-wrap items-center gap-2">
-          <button v-for="item in ['', ...groups]" :key="item || 'all'" type="button"
-            class="rounded-full border px-3 py-1 text-sm" :class="(item || '') === group ? 'bg-slate-800 text-white' : 'bg-white'"
-            :aria-pressed="(item || '') === group" @click="group = item || ''">{{ item || '全部' }}</button>
-        </div>
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
-          <article
-            v-for="{ shot, index: idx } in gallery"
-            :key="shot.id"
-            class="bento-card rounded-[24px] p-3 flex flex-col justify-between space-y-3"
-          >
-            <button
-              type="button"
-              class="group relative w-full rounded-[16px] overflow-hidden block text-left focus:outline-none focus:ring-2"
+        <div class="gallery" :class="{ wide: !isDesign }">
+          <article v-for="(shot, idx) in gallery" :key="shot.id">
+            <button type="button" :aria-label="'放大查看' + shot.title"
               :style="{ background: work.coverMatGradient, aspectRatio: shot.aspectRatio }"
-              @click="openLightbox(idx, $event)"
-            >
-              <div class="bento-stage w-full h-full">
-                <WorkScenePreview
-                  :scene-key="shot.sceneKey"
-                  :image-url="shot.imageUrl"
-                  :alt="shot.title"
-                  :archive-diff-mode="diffViewMode === 'before' ? 'before' : 'after'"
-                  size="card"
-                  :priority="idx === 0"
-                  :preserve-ratio="true"
-                />
-              </div>
-              <span
-                class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-white/90 text-xs font-semibold shadow-sm"
-                style="color: var(--site-ink)"
-              >
-                {{ idx + 1 }} / {{ work.screenshots.length }}
-              </span>
-              <span
-                class="hover-reveal hidden sm:inline-block absolute bottom-2.5 right-2.5 px-3 py-1 rounded-full bg-slate-900/75 text-white text-xs font-medium"
-              >
-                放大阅读 🔍
-              </span>
+              @click="openLightbox(idx, $event)">
+              <WorkScenePreview :scene-key="shot.sceneKey" :image-url="shot.imageUrl" :alt="shot.title"
+                :archive-diff-mode="diffViewMode === 'before' ? 'before' : 'after'"
+                :priority="idx === 0" preserve-ratio />
             </button>
-
-            <div class="px-2 pb-1 space-y-1">
-              <h3 class="text-sm font-bold">{{ shot.title }}</h3>
-              <p class="text-xs leading-relaxed" style="color: var(--site-ink-secondary)">
-                {{ shot.caption }}
-              </p>
-            </div>
+            <h3>{{ shot.title }}</h3>
+            <p v-if="shot.caption && shot.caption !== shot.title">{{ shot.caption }}</p>
           </article>
         </div>
       </section>
@@ -512,30 +400,16 @@ function formatDate(iso: string): string {
         </div>
       </section>
 
-      <!-- 可选扩展：实现思路与开发心得 -->
-      <section
-        v-if="work.implementationNotes || work.devReflections"
-        class="grid grid-cols-1 md:grid-cols-2 gap-4"
-      >
-        <div v-if="work.implementationNotes" class="bento-panel rounded-[24px] p-5 space-y-2">
-          <h3 class="text-sm font-bold">{{ isModel ? '建模过程' : isDesign ? '设计过程' : '实现思路' }}</h3>
-          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--site-ink-secondary)">
-            {{ work.implementationNotes }}
-          </p>
-        </div>
-        <div v-if="work.devReflections" class="bento-panel rounded-[24px] p-5 space-y-2">
-          <h3 class="text-sm font-bold">开发心得</h3>
-          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--site-ink-secondary)">
-            {{ work.devReflections }}
-          </p>
-        </div>
-      </section>
+      <footer>
+        <button type="button" @click="goBackToList">← 返回作品集</button>
+        <button @click="toTop">回到顶部 ↑</button>
+      </footer>
 
       <ScreenshotLightbox
         :open="lightboxOpen"
         :work-title="work.title"
         :mat-gradient="work.coverMatGradient"
-        :screenshots="work.screenshots"
+        :screenshots="gallery"
         :current-index="lightboxIndex"
         :archive-diff-mode="diffViewMode === 'before' ? 'before' : 'after'"
         @close="closeLightbox"
@@ -544,3 +418,49 @@ function formatDate(iso: string): string {
     </template>
   </div>
 </template>
+
+<style scoped>
+.overview { display: grid; grid-template-columns: 1fr 1.12fr; gap: 6%; align-items: center; padding: 32px 0 48px; border-top: 1px solid #e3e7eb; }
+.meta, .actions, .toolbar, .toolbar div, footer { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.meta { color: #556981; font-size: 13px; }
+.meta button { color: #234b75; background: #eef4fa; border-radius: 40px; padding: 6px 12px; }
+.meta span + span::before { content: '·'; margin-right: 8px; }
+h1 { font-weight: bold; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.35; margin: 18px 0 10px; overflow-wrap: anywhere; }
+.intro > p { color: #415571; font-size: 15px; line-height: 1.7; }
+.notes h2 { font-size: 16px; margin: 20px 0 7px; font-weight: 650; }
+.notes p { line-height: 1.85; color: #536175; font-size: 14px; }
+.actions { margin-top: 26px; }
+.actions > *, .toolbar button { padding: 10px 18px; border-radius: 24px; font-size: 14px; }
+.actions > * { border: 1px solid #d6dee8; }
+.actions > :first-child, .toolbar [aria-pressed=true] { background: #192c44; color: white; border-color: #192c44; }
+.actions > :hover, .meta button:hover, .toolbar button:hover { background: #295381; color: white; }
+.cover { position: relative; width: 100%; aspect-ratio: 1.36; overflow: hidden; border-radius: 18px; cursor: zoom-in; }
+.cover svg { position: absolute; right: 14px; bottom: 14px; background: #ffffffde; border-radius: 50%; }
+.toolbar, footer { justify-content: space-between; border-top: 1px solid #e3e7eb; padding: 26px 0; }
+.toolbar h2 { font-size: 25px; font-weight: bold; }
+sup { font: 500 13px/1 sans-serif; margin-left: 8px; color: #657184; }
+.toolbar div { gap: 4px; color: #5d697b; }
+.gallery { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 30px 20px; }
+.gallery.wide { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.gallery button { display: block; width: 100%; overflow: hidden; border-radius: 12px; cursor: zoom-in; max-height: 46vw; }
+.gallery h3 { margin: 12px 0 4px; font-size: 15px; font-weight: 600; }
+.gallery p, footer { font-size: 13px; color: #617087; }
+footer { margin-top: 50px; }
+@media(max-width: 960px) {
+  .overview { gap: 4%; }
+  .gallery { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .gallery button { max-height: 64vw; }
+}
+@media(max-width: 800px) {
+  .overview { display: flex; flex-direction: column; align-items: stretch; gap: 26px; padding: 20px 0 32px; }
+  .cover { order: -1; }
+}
+@media(max-width: 700px) {
+  .toolbar { padding: 20px 0 16px; }
+  .toolbar h2 { font-size: 21px; }
+  .toolbar button { padding: 8px 12px; font-size: 13px; }
+  .gallery { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 12px; }
+  .gallery.wide { grid-template-columns: 1fr; }
+  .gallery button { max-height: 99vw; }
+}
+</style>

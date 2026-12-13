@@ -22,6 +22,7 @@ import PaginationBar from '@/components/PaginationBar.vue';
 const route = useRoute();
 const router = useRouter();
 
+const list = computed(() => route.query.view === 'list');
 const contactOpen = ref(false);
 const resultsSectionRef = ref<HTMLElement | null>(null);
 
@@ -55,6 +56,10 @@ const categoryCounts = computed<Record<CategoryKey, number>>(() => {
   return counts;
 });
 
+function toTop() {
+  window.scrollTo(0, 0);
+}
+
 function scrollToResults() {
   const el = resultsSectionRef.value;
   if (!el) return;
@@ -63,10 +68,11 @@ function scrollToResults() {
 }
 
 async function handleSelectCategory(category: CategoryKey) {
-  const query = category === 'all' ? {} : { category };
+  const query: Record<string, string> = {};
+  if (category !== 'all') query.category = category;
+  if (list.value) query.view = 'list';
   await router.replace({ name: 'home', query });
-  await nextTick();
-  scrollToResults();
+  requestAnimationFrame(scrollToResults);
 }
 
 async function handleChangePage(page: number) {
@@ -77,9 +83,15 @@ async function handleChangePage(page: number) {
   if (page > 1) {
     query.page = String(page);
   }
+  if (list.value) query.view = 'list';
   await router.replace({ name: 'home', query });
-  await nextTick();
-  scrollToResults();
+  requestAnimationFrame(scrollToResults);
+}
+
+async function setView(value: boolean) {
+  const y = window.scrollY;
+  await router.replace({ query: { ...route.query, view: value ? 'list' : undefined } });
+  requestAnimationFrame(() => window.scrollTo(0, y));
 }
 
 function handleOpenWork(slug: string) {
@@ -100,7 +112,8 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="portfolio-home">
+  <div class="portfolio-page">
+    <h1 class="sr-only">{{ SITE_PROFILE.siteName }}</h1>
     <SiteHeader
       :profile="SITE_PROFILE"
       @open-contact="contactOpen = true"
@@ -115,8 +128,10 @@ onMounted(async () => {
     />
 
     <!-- 分类筛选与全部作品结果区 -->
-    <section ref="resultsSectionRef" id="works-results" class="space-y-5 scroll-mt-4">
+    <section ref="resultsSectionRef" id="works-results" class="scroll-mt-4">
       <CategoryFilterBar
+        :list="list"
+        @update:list="setView"
         :active-category="activeCategory"
         :category-counts="categoryCounts"
         @select="handleSelectCategory"
@@ -144,10 +159,11 @@ onMounted(async () => {
       </div>
 
       <!-- 作品网格（桌面 3 列 / 平板 2 列 / 手机 1 列） -->
-      <div v-else class="catalog-grid">
+      <div v-else :class="{ 'catalog-grid': !list }">
         <WorkCard
           v-for="work in paginatedWorks"
           :key="work.id"
+          :list="list"
           :work="work"
           @open-work="handleOpenWork"
         />
@@ -165,6 +181,7 @@ onMounted(async () => {
       style="border-color: var(--site-border); color: var(--site-ink-muted)"
     >
       <span>{{ SITE_PROFILE.siteName }}</span>
+      <button type="button" @click="toTop">回到顶部 ↑</button>
     </footer>
 
     <ContactModal :open="contactOpen" :profile="SITE_PROFILE" @close="contactOpen = false" />
@@ -172,10 +189,8 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-.portfolio-home { max-width: 1320px; margin: auto; padding: 0 clamp(16px, 4.5vw, 64px) 32px; }
-.catalog-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 22px; }
-#works-results { margin-top: 30px; }
-@media (max-width: 940px) { .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 720px) { .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; } }
-@media (max-width: 360px) { .catalog-grid { grid-template-columns: 1fr; } }
+.catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 38px 24px; }
+#works-results { margin-top: clamp(30px, 4vw, 56px); }
+@media(max-width: 960px) { .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 18px; } }
+@media(max-width: 560px) { .catalog-grid { grid-template-columns: 1fr; } }
 </style>
